@@ -1075,7 +1075,8 @@
           <ul>
             <li>Leia integralmente o <strong>Informativo de Matrícula</strong> e o <strong>Edital nº 15/2026 (retificado)</strong> para conferir a lista completa de documentos pessoais, escolares e prazos exatos de envio/entrega.</li>
             <li>Guarde o <strong>Comprovante Definitivo de Inscrição (CDI)</strong> disponível no site da Fundação CEFETMINAS até <strong>23/12/2026</strong>.</li>
-            <li>Candidatos convocados por <strong>Cotas PPI, PcD ou Quilombola</strong> devem ficar atentos às bancas/comissões de verificação e laudos exigidos no edital.</li>
+            <li><strong>Candidatos Remanejados:</strong> a documentação e as declarações exigidas na matrícula seguem sempre o <strong>Grupo Inscrito</strong> do candidato, e não o Grupo de Chamada (conforme item 14.7.2 do edital).</li>
+            <li>Candidatos inscritos em <strong>Cotas PPI, PcD ou Quilombola</strong> devem ficar atentos às bancas/comissões de verificação e laudos exigidos no edital.</li>
             <li>Candidatos <strong>Excedentes</strong> devem acompanhar continuamente o portal do IFTM após 06/01/2027 para eventuais novas chamadas.</li>
           </ul>
         </div>
@@ -1258,10 +1259,13 @@
       }
     }
 
-    function getStatusInfo(situacao, grupoChamada, bonus) {
+    function getStatusInfo(situacao, grupoChamada, grupoInscrito, bonus, observacao) {
       const s = normalizeText(situacao);
       const docs = [];
-      const refGrupo = (grupoChamada && grupoChamada !== '-') ? grupoChamada.replace(/\s+/g, '') : '';
+      const gruposInscritos = (grupoInscrito && grupoInscrito !== '-')
+        ? grupoInscrito.replace(/\s+/g, '').split(',').filter(Boolean)
+        : [];
+      const isRemanejado = normalizeText(observacao).includes('remanejado');
 
       if (s.includes('desclassificado')) {
         return {
@@ -1288,31 +1292,44 @@
       }
 
       if (s.includes('classificado')) {
+        const hasEP = gruposInscritos.some(g => g.startsWith('LI_') || g.startsWith('LB_'));
+        const hasLB = gruposInscritos.some(g => g.startsWith('LB_'));
+        const hasPPI = gruposInscritos.some(g => g.includes('PPI'));
+        const hasPCD = gruposInscritos.some(g => g === 'PCD' || g.includes('_PCD'));
+        const hasQ = gruposInscritos.some(g => g.includes('_Q'));
+
+        if (isRemanejado) {
+          docs.push(`<strong>Atenção (Candidato Remanejado):</strong> a documentação exigida corresponde ao seu <strong>Grupo Inscrito</strong> (<code>${escapeHtml(gruposInscritos.join(', ') || '—')}</code>), e não ao Grupo de Chamada.`);
+        }
         docs.push('Documentos pessoais e escolares previstos no Informativo de Matrícula e no Edital nº 15/2026.');
-        if (refGrupo.startsWith('LI_') || refGrupo.startsWith('LB_')) {
+        if (hasEP) {
           docs.push('Comprovação/Declaração de Estudo Integral em Escola Pública (Anexos do Edital nº 15/2026).');
         }
-        if (refGrupo.startsWith('LB_')) {
+        if (hasLB) {
           docs.push('Declaração Socioeconômica preenchida e comprovação de baixa renda familiar (Anexos do Edital).');
         }
-        if (refGrupo.includes('PPI')) {
+        if (hasPPI) {
           docs.push('Autodeclaração étnico-racial e procedimentos de verificação PPI conforme Edital nº 15/2026.');
         }
-        if (refGrupo.includes('PCD')) {
+        if (hasPCD) {
           docs.push('Laudo médico e documentação comprobatória de Pessoa com Deficiência (PcD).');
         }
-        if (refGrupo.includes('_Q')) {
+        if (hasQ) {
           docs.push('Documentação comprobatória de pertencimento a comunidade Quilombola.');
         }
         if (bonus && bonus.trim() !== '') {
           docs.push(`Declaração de Estudo em Escola Rural para comprovação do bônus de ${escapeHtml(bonus)} (Anexos do Edital).`);
         }
 
+        const descRemanejado = isRemanejado
+          ? ` (vaga ocupada por remanejamento; apresente os documentos referentes ao seu <strong>Grupo Inscrito</strong>).`
+          : '.';
+
         return {
           theme: 'theme-classificado',
           icon: '🏅',
           title: 'Classificado no Resultado Definitivo!',
-          desc: `Parabéns! Você garantiu vaga dentro do limite imediato do curso, convocado pelo grupo <strong>${escapeHtml(formatGrupo(grupoChamada))}</strong>.`,
+          desc: `Parabéns! Você garantiu vaga dentro do limite imediato do curso, convocado pelo grupo <strong>${escapeHtml(formatGrupo(grupoChamada))}</strong>${descRemanejado}`,
           actionTitle: 'Próximo passo obrigatório: Matrícula (a partir de 06/01/2027)',
           actionText: 'Acompanhe a publicação da convocação de matrícula a partir de 06/01/2027 no portal do IFTM, leia atentamente o Informativo de Matrícula e organize seus documentos.',
           docs
@@ -1353,11 +1370,11 @@
         classificacao, situacao, grupoChamada, observacao
       ] = c;
 
-      const info = getStatusInfo(situacao, grupoChamada, bonus);
+      const info = getStatusInfo(situacao, grupoChamada, grupoInscrito, bonus, observacao);
 
       const docsHtml = info.docs.length > 0 ? `
         <div class="doc-checklist-inline">
-          <h4>📋 Documentos e Declarações Recomendados</h4>
+          <h4>📋 Documentos e Declarações Recomendados (conforme Grupo Inscrito)</h4>
           <ul>
             ${info.docs.map(item => `<li>${item}</li>`).join('')}
           </ul>
