@@ -3,481 +3,289 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consulta de Resultado Final — IFTM Processo Seletivo 2027</title>
+  <title>Resultado Final e Orientações de Matrícula — IFTM Cursos Técnicos Integrados 2027/1</title>
   <style>
     :root {
-      --primary: #1b5e20;
-      --primary-light: #2e7d32;
-      --primary-bg: #e8f5e9;
-      --accent: #c62828;
+      --iftm-green: #2f9e41;
+      --iftm-dark: #1b5e20;
+      --iftm-light: #e8f5e9;
+      --accent: #0d47a1;
+      --warning-bg: #fff8e1;
+      --warning-border: #ffb300;
       --bg: #f4f6f8;
       --card: #ffffff;
       --text: #1f2937;
       --muted: #6b7280;
       --border: #e5e7eb;
-      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-      --radius: 12px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 48px;
+      line-height: 1.6;
     }
 
     header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      background: linear-gradient(135deg, var(--iftm-dark), var(--iftm-green));
       color: #fff;
-      padding: 32px 20px 28px;
+      padding: 2.5rem 1.25rem;
       text-align: center;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    header .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header .eyebrow {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
     }
 
     header h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
     }
 
-    header .subtitle {
-      font-size: 0.98rem;
-      opacity: 0.92;
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.95;
+      max-width: 720px;
+      margin: 0 auto 1.25rem;
     }
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    .notice-banner {
-      background: #fff8e1;
-      border-left: 5px solid #f59e0b;
-      color: #78350f;
-      padding: 16px 20px;
-      border-radius: var(--radius);
-      margin-top: 20px;
-      box-shadow: var(--shadow);
-      font-size: 0.95rem;
-    }
-
-    .notice-banner a {
-      color: #b45309;
-      font-weight: 600;
-      text-decoration: underline;
-    }
-
-    .status-banner {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      margin-top: 16px;
-      box-shadow: var(--shadow);
+    .badges {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.92rem;
+      justify-content: center;
+      gap: 0.5rem;
     }
 
-    .status-banner.error {
-      background: #fef2f2;
-      border-color: #fecaca;
-      color: #991b1b;
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
-    .status-banner.success {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
-      color: #166534;
+    .badge.highlight {
+      background: #ffffff;
+      color: var(--iftm-dark);
     }
 
-    .status-left {
+    main {
+      max-width: 1000px;
+      margin: -1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .alert-box {
+      background: var(--warning-bg);
+      border-left: 5px solid var(--warning-border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .alert-box h2 {
+      font-size: 1.15rem;
+      color: #7c4a00;
+      margin-bottom: 0.35rem;
+    }
+
+    .alert-box p {
+      color: #5c3d00;
+      font-size: 0.98rem;
+    }
+
+    .actions {
       display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .spinner {
-      width: 18px;
-      height: 18px;
-      border: 3px solid #d1d5db;
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      flex-shrink: 0;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
     }
 
     .btn {
       display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      text-decoration: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 6px;
       font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
     .btn:hover {
-      background: var(--primary-light);
+      opacity: 0.92;
+      transform: translateY(-1px);
     }
 
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    .btn-primary {
+      background: var(--iftm-green);
+      color: #fff;
     }
 
     .btn-secondary {
-      background: #eef2f6;
-      color: var(--text);
+      background: var(--accent);
+      color: #fff;
     }
 
-    .btn-secondary:hover:not(:disabled) {
-      background: #e2e8f0;
-    }
-
-    .stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .chip {
+    .card {
       background: var(--card);
+      border-radius: 10px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
 
-    .chip strong {
-      color: var(--primary);
+    .card h2 {
+      font-size: 1.35rem;
+      color: var(--iftm-dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--iftm-light);
     }
 
-    .filters-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-top: 16px;
-      box-shadow: var(--shadow);
+    .grid-2 {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
     }
 
-    @media (max-width: 820px) {
-      .filters-card {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1d5db;
+    .info-tile {
+      background: #f9fafb;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.92rem;
-      background: #fff;
+      padding: 1.1rem;
+    }
+
+    .info-tile h3 {
+      font-size: 1.05rem;
       color: var(--text);
+      margin-bottom: 0.45rem;
     }
 
-    .field input:focus,
-    .field select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.12);
+    .info-tile p,
+    .info-tile li {
+      font-size: 0.93rem;
+      color: #374151;
     }
 
-    .results-info {
-      margin: 16px 0 10px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .table-wrap {
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow-x: auto;
+    .info-tile ul {
+      padding-left: 1.15rem;
+      margin-top: 0.4rem;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 920px;
-      font-size: 0.88rem;
+      font-size: 0.94rem;
     }
 
-    thead th {
-      background: #f8fafc;
-      color: #334155;
-      font-weight: 700;
+    th,
+    td {
       text-align: left;
-      padding: 12px 14px;
-      border-bottom: 2px solid var(--border);
-      white-space: nowrap;
-    }
-
-    tbody td {
-      padding: 11px 14px;
+      padding: 0.75rem 0.65rem;
       border-bottom: 1px solid var(--border);
-      vertical-align: top;
     }
 
-    tbody tr {
-      cursor: pointer;
-      transition: background 0.12s;
-    }
-
-    tbody tr:hover {
-      background: #f1f5f9;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .badge-classificado {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .badge-excedente {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .badge-other {
-      background: #e5e7eb;
-      color: #374151;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--muted);
-      cursor: default;
-    }
-
-    .pagination {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .guide-section {
-      margin-top: 28px;
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .guide-section h2 {
-      font-size: 1.2rem;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .guide-section > p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .guide-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      background: #fafafa;
-    }
-
-    .guide-card h3 {
-      font-size: 0.98rem;
-      margin-bottom: 6px;
-    }
-
-    .mini-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
-    .mini-badge.green {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .mini-badge.amber {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .mini-badge.blue {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-
-    .guide-card p {
-      font-size: 0.86rem;
-      color: #4b5563;
-    }
-
-    /* Modal de detalhes do candidato */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--card);
-      border-radius: var(--radius);
-      max-width: 560px;
-      width: 100%;
-      padding: 22px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-
-    .modal-header h3 {
-      font-size: 1.1rem;
-      color: var(--primary);
-    }
-
-    .modal-close {
-      background: none;
-      border: none;
-      font-size: 1.4rem;
-      line-height: 1;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .detail-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px 14px;
-      font-size: 0.88rem;
-    }
-
-    .detail-item span {
-      display: block;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      color: var(--muted);
+    th {
+      background: var(--iftm-light);
+      color: var(--iftm-dark);
       font-weight: 600;
     }
 
-    .detail-item strong {
+    tr.highlight-row {
+      background: #f1f8e9;
+      font-weight: 600;
+    }
+
+    .checklist {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.95rem;
+    }
+
+    .checklist li:last-child {
+      border-bottom: none;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--iftm-green);
+      cursor: pointer;
+    }
+
+    .campus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .campus-pill {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--iftm-green);
+      border-radius: 6px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 600;
       color: var(--text);
     }
 
-    .scores-box {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      text-align: center;
-    }
-
-    .score-pill {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 6px;
-    }
-
-    .score-pill small {
-      display: block;
-      font-size: 0.72rem;
+    .note {
+      font-size: 0.86rem;
       color: var(--muted);
+      margin-top: 0.75rem;
     }
 
-    .score-pill b {
-      font-size: 0.98rem;
-      color: var(--primary);
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
     }
 
     footer {
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-top: 32px;
-      padding: 0 16px;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+      th, td {
+        padding: 0.6rem 0.45rem;
+        font-size: 0.86rem;
+      }
     }
   </style>
 </head>
@@ -485,478 +293,197 @@
 
   <header>
     <div class="container">
-      <h1>Consulta de Resultado Final — IFTM 2027</h1>
-      <p class="subtitle">Campi Uberlândia e Uberlândia Centro • Resultado Final e Guia de Interpretação</p>
+      <div class="eyebrow">Instituto Federal do Triângulo Mineiro (IFTM) • Edital nº 15/2026</div>
+      <h1>Resultado Final e Orientações de Matrícula</h1>
+      <p>Cursos Técnicos Integrados ao Ensino Médio — Ingresso 2027/1 (Realizado pela Fundação CefetMinas)</p>
+      <div class="badges">
+        <span class="badge">Inscrições Encerradas</span>
+        <span class="badge">Gabarito Definitivo Divulgado</span>
+        <span class="badge highlight">Resultado Definitivo Divulgado (18/12/2026)</span>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="notice-banner">
-      <strong>Atenção aos prazos de matrícula!</strong><br />
-      Acompanhe sempre o portal oficial do IFTM
-      (<a href="https://ingresso.iftm.edu.br" target="_blank" rel="noopener">ingresso.iftm.edu.br</a>)
-      para consultar o cronograma e as Convocações de Matrícula.
-    </div>
-
-    <div class="status-banner" id="statusBanner">
-      <div class="status-left">
-        <div class="spinner" id="statusSpinner"></div>
-        <span id="statusText">Carregando dados diretamente das planilhas do Google Drive...</span>
-      </div>
-      <button class="btn btn-secondary" id="retryBtn" style="display:none;" onclick="carregarDoDrive()">Tentar novamente</button>
-    </div>
-
-    <div class="stats-row">
-      <div class="chip">Total na base: <strong id="statTotal">0</strong> inscritos</div>
-      <div class="chip">Uberlândia: <strong id="statFazenda">0</strong></div>
-      <div class="chip">Uberlândia Centro: <strong id="statCentro">0</strong></div>
-    </div>
-
-    <section class="filters-card">
-      <div class="field">
-        <label for="searchInput">Buscar por Nome ou Inscrição</label>
-        <input type="text" id="searchInput" placeholder="Ex.: Maria Silva ou 681440" />
-      </div>
-      <div class="field">
-        <label for="campusFilter">Campus</label>
-        <select id="campusFilter">
-          <option value="">Todos os campi</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="cursoFilter">Curso</label>
-        <select id="cursoFilter">
-          <option value="">Todos os cursos</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="situacaoFilter">Situação</label>
-        <select id="situacaoFilter">
-          <option value="">Todas as situações</option>
-        </select>
+  <main>
+    <!-- Destaque principal -->
+    <section class="alert-box">
+      <h2>Atenção: Convocação para Matrícula a partir de 06/01/2027</h2>
+      <p>
+        O <strong>Resultado Definitivo</strong> foi divulgado em <strong>18/12/2026</strong>.
+        A convocação para matrícula terá início a partir de <strong>06/01/2027</strong>.
+        Leia atentamente o informativo de matrícula do seu campus e organize desde já toda a documentação exigida no Edital nº 15/2026.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://iftm.edu.br/editais/ingresso/tecnico-ensino-medio/20260921/cursos-tecnicos-integrados-2027-1-realizado-pela-fundacao-cefetminas" target="_blank" rel="noopener noreferrer">
+          Acessar Página Oficial no IFTM
+        </a>
+        <a class="btn btn-secondary" href="https://concurso.fundacaocefetminas.org.br/site/processo_seletivo_detalhes.aspx?id=79939B7EB99DC22B" target="_blank" rel="noopener noreferrer">
+          Área da Fundação CefetMinas (FCM)
+        </a>
       </div>
     </section>
 
-    <div class="results-info">
-      <span id="resultsCount">Aguardando carregamento das planilhas...</span>
-      <span style="font-size: 0.8rem;">Clique em qualquer linha para ver as notas detalhadas.</span>
-    </div>
+    <!-- Orientações de acordo com a situação -->
+    <section class="card">
+      <h2>O que fazer de acordo com a sua situação no Resultado Final?</h2>
+      <div class="grid-2">
+        <div class="info-tile">
+          <h3>✅ Aprovado(a) dentro do número de vagas</h3>
+          <p>Se o seu nome consta na classificação dentro das vagas ofertadas para o curso/modalidade:</p>
+          <ul>
+            <li>Acompanhe a publicação do <strong>informativo de matrícula</strong> a partir de <strong>06/01/2027</strong> no portal do IFTM.</li>
+            <li>Separe previamente todos os documentos e declarações exigidos no Edital nº 15/2026 (retificado).</li>
+            <li>Fique atento aos prazos: o não envio da documentação no período previsto implica perda da vaga.</li>
+          </ul>
+        </div>
+        <div class="info-tile">
+          <h3>⏳ Classificado(a) em Lista de Espera / Excedente</h3>
+          <p>Se você foi classificado(a) além do limite inicial de vagas:</p>
+          <ul>
+            <li>Acompanhe regularmente o site do IFTM após o dia <strong>06/01/2027</strong> para futuras chamadas.</li>
+            <li>Caso haja desistências ou indeferimentos de matrícula, novos candidatos são convocados seguindo a ordem de classificação.</li>
+            <li>Mantenha seus documentos prontos para agilizar o envio caso seja convocado(a).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-    <div class="table-wrap">
+    <!-- Cronograma oficial consolidado -->
+    <section class="card">
+      <h2>Cronograma Resumido do Processo Seletivo</h2>
       <table>
         <thead>
           <tr>
-            <th>Campus</th>
-            <th>Curso</th>
-            <th>Inscrição</th>
-            <th>Nome</th>
-            <th>Total</th>
-            <th>Classif. Geral</th>
-            <th>Grupo Inscrito</th>
-            <th>Grupo Chamada</th>
-            <th>Situação Geral</th>
+            <th>Data</th>
+            <th>Etapa / Publicação</th>
             <th>Observação</th>
           </tr>
         </thead>
-        <tbody id="resultsBody">
+        <tbody>
           <tr>
-            <td colspan="10" class="empty-state">
-              Buscando listagens oficiais no Google Drive...
-            </td>
+            <td>21/09/2026</td>
+            <td>Publicação do Edital nº 15/2026 e Manual do(a) Candidato(a)</td>
+            <td>Anexos editáveis publicados em 23/09/2026</td>
+          </tr>
+          <tr>
+            <td>23/09/2026 a 05/11/2026</td>
+            <td>Período de Inscrições</td>
+            <td>Pagamento da taxa prorrogado para 10/11/2026</td>
+          </tr>
+          <tr>
+            <td>30/09/2026</td>
+            <td>Edital nº 15/2026 (Retificado) e Anexos Retificados</td>
+            <td>Versão vigente com as regras do certame</td>
+          </tr>
+          <tr>
+            <td>29/11/2026</td>
+            <td>Aplicação da Prova Objetiva</td>
+            <td>Caderno e gabarito preliminar divulgados em 30/11/2026</td>
+          </tr>
+          <tr>
+            <td>07/12/2026</td>
+            <td>Gabarito Definitivo</td>
+            <td>Publicado no site da FCM e do IFTM</td>
+          </tr>
+          <tr>
+            <td>14/12/2026</td>
+            <td>Resultado Preliminar</td>
+            <td>Período de recursos via Área do(a) Candidato(a)</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>18/12/2026</td>
+            <td>Resultado Definitivo</td>
+            <td>Divulgado oficialmente</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>A partir de 06/01/2027</td>
+            <td>Convocação para Matrícula</td>
+            <td>Acompanhar informativo de matrícula e prazos no IFTM</td>
           </tr>
         </tbody>
       </table>
-    </div>
+    </section>
 
-    <div class="pagination" id="pagination" style="display:none;">
-      <button class="btn btn-secondary" id="prevPage">Anterior</button>
-      <span id="pageInfo" style="font-size: 0.9rem; color: var(--muted);"></span>
-      <button class="btn btn-secondary" id="nextPage">Próxima</button>
-    </div>
+    <!-- Checklist de documentação -->
+    <section class="card">
+      <h2>Checklist: Documentação e Declarações (Anexos do Edital)</h2>
+      <p style="font-size: 0.94rem; color: var(--muted); margin-bottom: 0.5rem;">
+        Marque os itens abaixo para se organizar antes da abertura das matrículas (em 06/01/2027). Confira sempre o <strong>informativo oficial de matrícula</strong> do seu campus para a lista exata e o formato de envio.
+      </p>
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="doc1" />
+          <label for="doc1">Documento de identificação oficial (RG) e CPF do(a) candidato(a) — e do responsável legal, se menor de 18 anos.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="doc2" />
+          <label for="doc2">Histórico escolar do Ensino Fundamental ou declaração de conclusão (conforme exigido no edital).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="doc3" />
+          <label for="doc3">Comprovante de endereço atualizado.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="doc4" />
+          <label for="doc4"><strong>Declaração Socioeconômica</strong> (modelo editável nos anexos do Edital nº 15/2026), para candidatos de vagas reservadas por renda.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="doc5" />
+          <label for="doc5"><strong>Declaração de Estudo em Escola Pública</strong> (ou <strong>Declaração de Bolsista em Escola Particular</strong>, se aplicável).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="doc6" />
+          <label for="doc6"><strong>Declaração de Estudo em Escola Rural</strong> (se concorrente a reserva específica prevista no edital).</label>
+        </li>
+      </ul>
+      <p class="note">
+        Os modelos editáveis (<code>.docx</code>) das declarações acima estão disponíveis na página oficial do edital no portal do IFTM.
+      </p>
+    </section>
 
-    <section class="guide-section">
-      <h2>Guia de Interpretação do Resultado Final</h2>
-      <p>Entenda cada status do Resultado Final dos Cursos Técnicos Integrados 2027 e quais são os próximos passos.</p>
-      <div class="guide-grid">
-        <div class="guide-card">
-          <h3>Classificado (1ª Opção)</h3>
-          <span class="mini-badge green">VAGA GARANTIDA! Fique atento ao cronograma de matrícula no portal do IFTM.</span>
-          <p>Você foi aprovado dentro do número de vagas ofertadas para o curso e grupo de concorrência indicado em "Grupo de chamadas Geral". Separe a documentação exigida no edital para efetivar a matrícula.</p>
+    <!-- Campi participantes -->
+    <section class="card">
+      <h2>Campi do IFTM Participantes</h2>
+      <div class="campus-grid">
+        <div class="campus-pill">Campus Campina Verde</div>
+        <div class="campus-pill">Campus Ituiutaba</div>
+        <div class="campus-pill">Campus Paracatu</div>
+        <div class="campus-pill">Campus Patos de Minas</div>
+        <div class="campus-pill">Campus Patrocínio</div>
+        <div class="campus-pill">Campus Sete Lagoas</div>
+        <div class="campus-pill">Campus Uberaba</div>
+        <div class="campus-pill">Campus Uberaba Parque Tecnológico</div>
+        <div class="campus-pill">Campus Uberlândia</div>
+        <div class="campus-pill">Campus Uberlândia Centro</div>
+      </div>
+      <p class="note">
+        Confira o PDF do resultado final específico do seu campus diretamente nas páginas oficiais da Fundação CefetMinas ou do IFTM.
+      </p>
+    </section>
+
+    <!-- Contatos oficiais -->
+    <section class="card">
+      <h2>Canais Oficiais para Dúvidas</h2>
+      <div class="contacts-grid">
+        <div class="info-tile">
+          <h3>COPESE | IFTM Reitoria (Acompanhamento)</h3>
+          <p><strong>Telefones:</strong> (34) 3326-1135 / 3326-1148</p>
+          <p><strong>E-mail:</strong> ingresso@iftm.edu.br</p>
         </div>
-        <div class="guide-card">
-          <h3>Excedente</h3>
-          <span class="mini-badge amber">LISTA DE ESPERA</span>
-          <p>Você está na lista de espera. Caso candidatos classificados não realizem a matrícula ou desistam, o IFTM publicará novas chamadas seguindo a ordem de classificação.</p>
-        </div>
-        <div class="guide-card">
-          <h3>Remanejamento (Item 14.7.2)</h3>
-          <span class="mini-badge blue">OBSERVAÇÃO DE CLASSIFICAÇÃO</span>
-          <p>Indica que a vaga de uma cota não preenchida foi remanejada para outro grupo de concorrência conforme as regras do edital.</p>
+        <div class="info-tile">
+          <h3>Fundação CefetMinas (Unidade Executora)</h3>
+          <p><strong>Telefone:</strong> (31) 3314-5222 (das 9h às 16h)</p>
+          <p><strong>E-mail:</strong> concursopublico@fundacaocefetminas.org.br</p>
+          <p><strong>Endereço:</strong> Rua Alpes, 467, Nova Suíça, Belo Horizonte/MG — CEP 30.421-145</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    Dados carregados diretamente das listagens de Resultado Final — IFTM Processo Seletivo Cursos Técnicos Integrados 2027 (Campi Uberlândia e Uberlândia Centro).
+    Página informativa compilada com base nas publicações oficiais do Edital nº 15/2026 — IFTM / Fundação CefetMinas.
+    Em caso de divergência, prevalecem sempre as informações dos portais oficiais.
   </footer>
 
-  <!-- Modal de detalhes -->
-  <div class="modal-backdrop" id="detailModal" onclick="fecharModalSeFundo(event)">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="modalNome">Detalhes do Candidato</h3>
-        <button class="modal-close" onclick="fecharModal()" aria-label="Fechar">&times;</button>
-      </div>
-      <div class="detail-grid" id="modalInfo"></div>
-      <div class="scores-box" id="modalScores"></div>
-    </div>
-  </div>
-
-  <script>
-    // IDs das planilhas/CSVs compartilhados no Google Drive
-    const DRIVE_FILES = [
-      { nome: "Uberlândia Centro", id: "1XBsF5MA56Vcfn91cOU6u0bpMkXcJ8GC8" },
-      { nome: "Uberlândia Fazenda", id: "1nfYbFMr8IT9WAFdTuzvsOdiMygWYV7om" }
-    ];
-
-    let CANDIDATOS = [];
-    let FILTRADOS = [];
-    let paginaAtual = 1;
-    const ITENS_POR_PAGINA = 50;
-
-    const statusBanner = document.getElementById("statusBanner");
-    const statusSpinner = document.getElementById("statusSpinner");
-    const statusText = document.getElementById("statusText");
-    const retryBtn = document.getElementById("retryBtn");
-
-    const searchInput = document.getElementById("searchInput");
-    const campusFilter = document.getElementById("campusFilter");
-    const cursoFilter = document.getElementById("cursoFilter");
-    const situacaoFilter = document.getElementById("situacaoFilter");
-
-    const resultsBody = document.getElementById("resultsBody");
-    const resultsCount = document.getElementById("resultsCount");
-    const pagination = document.getElementById("pagination");
-    const pageInfo = document.getElementById("pageInfo");
-    const prevPage = document.getElementById("prevPage");
-    const nextPage = document.getElementById("nextPage");
-
-    // Tenta baixar o arquivo público do Google Drive contornando CORS via proxies públicos
-    async function baixarArquivoDrive(fileId) {
-      const directUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
-      const userContentUrl = `https://drive.usercontent.google.com/download?id=${fileId}&export=download`;
-
-      const tentativas = [
-        `https://corsproxy.io/?url=${encodeURIComponent(directUrl)}`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(directUrl)}`,
-        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(directUrl)}`,
-        `https://corsproxy.io/?url=${encodeURIComponent(userContentUrl)}`
-      ];
-
-      let ultimoErro = null;
-      for (const url of tentativas) {
-        try {
-          const resp = await fetch(url);
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          const texto = await resp.text();
-          // Verifica se retornou realmente o CSV e não uma página HTML de erro/aviso
-          if (texto.includes("Uberlândia") && texto.includes(";")) {
-            return texto;
-          }
-          throw new Error("Resposta recebida não parece ser o CSV esperado.");
-        } catch (err) {
-          ultimoErro = err;
-        }
-      }
-      throw ultimoErro || new Error("Não foi possível baixar o arquivo do Google Drive.");
-    }
-
-    async function carregarDoDrive() {
-      CANDIDATOS = [];
-      FILTRADOS = [];
-      statusBanner.className = "status-banner";
-      statusSpinner.style.display = "block";
-      retryBtn.style.display = "none";
-      statusText.textContent = "Carregando dados diretamente das planilhas do Google Drive...";
-
-      resultsBody.innerHTML = `
-        <tr>
-          <td colspan="10" class="empty-state">Buscando listagens oficiais no Google Drive...</td>
-        </tr>`;
-
-      const erros = [];
-      await Promise.all(
-        DRIVE_FILES.map(async (arq) => {
-          try {
-            const csvTexto = await baixarArquivoDrive(arq.id);
-            processarCSV(csvTexto);
-          } catch (err) {
-            console.error(`Erro ao carregar ${arq.nome}:`, err);
-            erros.push(arq.nome);
-          }
-        })
-      );
-
-      statusSpinner.style.display = "none";
-
-      if (CANDIDATOS.length === 0) {
-        statusBanner.className = "status-banner error";
-        statusText.textContent =
-          "Não foi possível ler as planilhas diretamente pelo navegador (bloqueio de rede ou CORS do Google Drive).";
-        retryBtn.style.display = "inline-block";
-        resultsCount.textContent = "Erro ao carregar dados.";
-        resultsBody.innerHTML = `
-          <tr>
-            <td colspan="10" class="empty-state">
-              Falha ao baixar os arquivos do Google Drive. Clique em <strong>"Tentar novamente"</strong> acima.
-            </td>
-          </tr>`;
-        return;
-      }
-
-      if (erros.length > 0) {
-        statusBanner.className = "status-banner error";
-        statusText.textContent = `Carregamento parcial: falha ao ler ${erros.join(", ")}. ${CANDIDATOS.length.toLocaleString("pt-BR")} registros carregados.`;
-        retryBtn.style.display = "inline-block";
-      } else {
-        statusBanner.className = "status-banner success";
-        statusText.textContent = `Base atualizada automaticamente do Google Drive (${CANDIDATOS.length.toLocaleString("pt-BR")} inscritos carregados).`;
-      }
-
-      atualizarInterfaceAposCarga();
-    }
-
-    function processarCSV(texto) {
-      const linhas = texto.replace(/^\uFEFF/, "").split(/\r?\n/);
-      for (let i = 0; i < linhas.length; i++) {
-        const linha = linhas[i].trim();
-        if (!linha) continue;
-        const cols = linha.split(";").map(c => c.trim());
-        if (cols.length < 15) continue;
-        const campus = cols[0];
-        if (campus !== "Uberlândia" && campus !== "Uberlândia Centro") continue;
-
-        CANDIDATOS.push({
-          campus: cols[0] || "",
-          curso: cols[1] || "",
-          inscricao: cols[2] || "",
-          nome: cols[3] || "",
-          nascimento: cols[4] || "",
-          bonusRural: cols[5] || "",
-          portugues: cols[6] || "",
-          matematica: cols[7] || "",
-          ciencias: cols[8] || "",
-          historia: cols[9] || "",
-          geografia: cols[10] || "",
-          total: cols[11] || "",
-          grupoInscrito: (cols[12] || "").replace(/\\_/g, "_").replace(/\s+/g, ""),
-          classificacao: cols[13] || "",
-          situacao: cols[14] || "",
-          grupoChamada: (cols[15] || "").replace(/\\_/g, "_").replace(/\s+/g, ""),
-          observacao: cols[16] || ""
-        });
-      }
-    }
-
-    function atualizarInterfaceAposCarga() {
-      const fazenda = CANDIDATOS.filter(c => c.campus === "Uberlândia").length;
-      const centro = CANDIDATOS.filter(c => c.campus === "Uberlândia Centro").length;
-
-      document.getElementById("statTotal").textContent = CANDIDATOS.length.toLocaleString("pt-BR");
-      document.getElementById("statFazenda").textContent = fazenda.toLocaleString("pt-BR");
-      document.getElementById("statCentro").textContent = centro.toLocaleString("pt-BR");
-
-      const campi = [...new Set(CANDIDATOS.map(c => c.campus))].sort();
-      const situacoes = [...new Set(CANDIDATOS.map(c => c.situacao))].sort();
-
-      popularSelect(campusFilter, campi, "Todos os campi");
-      atualizarCursosPorCampus();
-      popularSelect(situacaoFilter, situacoes, "Todas as situações");
-
-      paginaAtual = 1;
-      aplicarFiltros();
-    }
-
-    function atualizarCursosPorCampus() {
-      const campusSelecionado = campusFilter.value;
-      const base = campusSelecionado
-        ? CANDIDATOS.filter(c => c.campus === campusSelecionado)
-        : CANDIDATOS;
-      const cursos = [...new Set(base.map(c => c.curso))].sort();
-      popularSelect(cursoFilter, cursos, "Todos os cursos");
-    }
-
-    function popularSelect(select, opcoes, placeholder) {
-      const valorAtual = select.value;
-      select.innerHTML = `<option value="">${placeholder}</option>`;
-      opcoes.forEach(op => {
-        const opt = document.createElement("option");
-        opt.value = op;
-        opt.textContent = op;
-        select.appendChild(opt);
-      });
-      if (opcoes.includes(valorAtual)) select.value = valorAtual;
-    }
-
-    function normalizar(str) {
-      return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    }
-
-    function aplicarFiltros() {
-      const termo = normalizar(searchInput.value.trim());
-      const campus = campusFilter.value;
-      const curso = cursoFilter.value;
-      const situacao = situacaoFilter.value;
-
-      FILTRADOS = CANDIDATOS.filter(c => {
-        if (campus && c.campus !== campus) return false;
-        if (curso && c.curso !== curso) return false;
-        if (situacao && c.situacao !== situacao) return false;
-        if (termo) {
-          const matchNome = normalizar(c.nome).includes(termo);
-          const matchInsc = c.inscricao.includes(termo);
-          if (!matchNome && !matchInsc) return false;
-        }
-        return true;
-      });
-
-      paginaAtual = 1;
-      renderizarTabela();
-    }
-
-    function badgeSituacao(situacao) {
-      const s = situacao.toLowerCase();
-      if (s.includes("classificado")) {
-        return `<span class="badge badge-classificado">${escapeHtml(situacao)}</span>`;
-      }
-      if (s.includes("excedente")) {
-        return `<span class="badge badge-excedente">${escapeHtml(situacao)}</span>`;
-      }
-      return `<span class="badge badge-other">${escapeHtml(situacao)}</span>`;
-    }
-
-    function escapeHtml(text) {
-      const div = document.createElement("div");
-      div.textContent = text;
-      return div.innerHTML;
-    }
-
-    function renderizarTabela() {
-      if (CANDIDATOS.length === 0) return;
-
-      const total = FILTRADOS.length;
-      resultsCount.textContent = `Exibindo ${total.toLocaleString("pt-BR")} resultado(s) encontrado(s).`;
-
-      if (total === 0) {
-        pagination.style.display = "none";
-        resultsBody.innerHTML = `
-          <tr>
-            <td colspan="10" class="empty-state">
-              Nenhum candidato encontrado com os filtros informados.
-            </td>
-          </tr>`;
-        return;
-      }
-
-      const totalPaginas = Math.ceil(total / ITENS_POR_PAGINA);
-      if (paginaAtual > totalPaginas) paginaAtual = totalPaginas;
-
-      const inicio = (paginaAtual - 1) * ITENS_POR_PAGINA;
-      const fim = inicio + ITENS_POR_PAGINA;
-      const fatia = FILTRADOS.slice(inicio, fim);
-
-      resultsBody.innerHTML = fatia.map((c, idx) => `
-        <tr onclick="abrirDetalhes(${inicio + idx})">
-          <td>${escapeHtml(c.campus)}</td>
-          <td>${escapeHtml(c.curso)}</td>
-          <td><strong>${escapeHtml(c.inscricao)}</strong></td>
-          <td>${escapeHtml(c.nome)}</td>
-          <td><strong>${escapeHtml(c.total)}</strong></td>
-          <td>${escapeHtml(c.classificacao)}</td>
-          <td>${escapeHtml(c.grupoInscrito)}</td>
-          <td>${escapeHtml(c.grupoChamada)}</td>
-          <td>${badgeSituacao(c.situacao)}</td>
-          <td style="font-size:0.8rem; color:#4b5563;">${escapeHtml(c.observacao)}</td>
-        </tr>
-      `).join("");
-
-      if (totalPaginas > 1) {
-        pagination.style.display = "flex";
-        pageInfo.textContent = `Página ${paginaAtual} de ${totalPaginas}`;
-        prevPage.disabled = paginaAtual <= 1;
-        nextPage.disabled = paginaAtual >= totalPaginas;
-      } else {
-        pagination.style.display = "none";
-      }
-    }
-
-    function abrirDetalhes(indiceFiltrado) {
-      const c = FILTRADOS[indiceFiltrado];
-      if (!c) return;
-
-      document.getElementById("modalNome").textContent = c.nome;
-      document.getElementById("modalInfo").innerHTML = `
-        <div class="detail-item"><span>Inscrição</span><strong>${escapeHtml(c.inscricao)}</strong></div>
-        <div class="detail-item"><span>Data de Nascimento</span><strong>${escapeHtml(c.nascimento || "-")}</strong></div>
-        <div class="detail-item"><span>Campus</span><strong>${escapeHtml(c.campus)}</strong></div>
-        <div class="detail-item"><span>Curso</span><strong>${escapeHtml(c.curso)}</strong></div>
-        <div class="detail-item"><span>Situação Geral</span><div>${badgeSituacao(c.situacao)}</div></div>
-        <div class="detail-item"><span>Classificação Geral</span><strong>${escapeHtml(c.classificacao)}º</strong></div>
-        <div class="detail-item"><span>Grupo Inscrito</span><strong>${escapeHtml(c.grupoInscrito || "-")}</strong></div>
-        <div class="detail-item"><span>Grupo de Chamada</span><strong>${escapeHtml(c.grupoChamada || "-")}</strong></div>
-        <div class="detail-item"><span>Bônus Rural</span><strong>${escapeHtml(c.bonusRural || "Não")}</strong></div>
-        <div class="detail-item"><span>Observação</span><strong>${escapeHtml(c.observacao || "-")}</strong></div>
-      `;
-
-      document.getElementById("modalScores").innerHTML = `
-        <div class="score-pill"><small>Língua Portuguesa</small><b>${escapeHtml(c.portugues || "-")}</b></div>
-        <div class="score-pill"><small>Matemática</small><b>${escapeHtml(c.matematica || "-")}</b></div>
-        <div class="score-pill"><small>Ciências</small><b>${escapeHtml(c.ciencias || "-")}</b></div>
-        <div class="score-pill"><small>História</small><b>${escapeHtml(c.historia || "-")}</b></div>
-        <div class="score-pill"><small>Geografia</small><b>${escapeHtml(c.geografia || "-")}</b></div>
-        <div class="score-pill"><small>Nota Total</small><b>${escapeHtml(c.total || "-")}</b></div>
-      `;
-
-      document.getElementById("detailModal").classList.add("open");
-    }
-
-    function fecharModal() {
-      document.getElementById("detailModal").classList.remove("open");
-    }
-
-    function fecharModalSeFundo(e) {
-      if (e.target.id === "detailModal") fecharModal();
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") fecharModal();
-    });
-
-    searchInput.addEventListener("input", aplicarFiltros);
-    campusFilter.addEventListener("change", () => {
-      atualizarCursosPorCampus();
-      aplicarFiltros();
-    });
-    cursoFilter.addEventListener("change", aplicarFiltros);
-    situacaoFilter.addEventListener("change", aplicarFiltros);
-
-    prevPage.addEventListener("click", () => {
-      if (paginaAtual > 1) {
-        paginaAtual--;
-        renderizarTabela();
-      }
-    });
-
-    nextPage.addEventListener("click", () => {
-      const totalPaginas = Math.ceil(FILTRADOS.length / ITENS_POR_PAGINA);
-      if (paginaAtual < totalPaginas) {
-        paginaAtual++;
-        renderizarTabela();
-      }
-    });
-
-    window.addEventListener("DOMContentLoaded", carregarDoDrive);
-  </script>
 </body>
 </html>
