@@ -75,32 +75,51 @@
       text-decoration: underline;
     }
 
-    .upload-card {
+    .status-banner {
       background: var(--card);
-      border: 2px dashed #9ca3af;
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
-      margin-top: 20px;
-      text-align: center;
+      padding: 16px 20px;
+      margin-top: 16px;
       box-shadow: var(--shadow);
-      transition: border-color 0.2s, background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.92rem;
     }
 
-    .upload-card.dragover {
-      border-color: var(--primary);
-      background: var(--primary-bg);
+    .status-banner.error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
     }
 
-    .upload-card h2 {
-      font-size: 1.1rem;
-      margin-bottom: 6px;
-      color: var(--primary);
+    .status-banner.success {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #166534;
     }
 
-    .upload-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 14px;
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid #d1d5db;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     .btn {
@@ -108,9 +127,9 @@
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s;
@@ -120,25 +139,25 @@
       background: var(--primary-light);
     }
 
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     .btn-secondary {
       background: #eef2f6;
       color: var(--text);
-      margin-left: 8px;
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background: #e2e8f0;
-    }
-
-    #fileInput {
-      display: none;
     }
 
     .stats-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .chip {
@@ -222,7 +241,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 900px;
+      min-width: 920px;
       font-size: 0.88rem;
     }
 
@@ -242,8 +261,13 @@
       vertical-align: top;
     }
 
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
     tbody tr:hover {
-      background: #f9fafb;
+      background: #f1f5f9;
     }
 
     .badge {
@@ -274,6 +298,15 @@
       text-align: center;
       padding: 40px 20px;
       color: var(--muted);
+      cursor: default;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
     }
 
     .guide-section {
@@ -343,20 +376,108 @@
       color: #4b5563;
     }
 
+    /* Modal de detalhes do candidato */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+      font-size: 0.88rem;
+    }
+
+    .detail-item span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .detail-item strong {
+      color: var(--text);
+    }
+
+    .scores-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .score-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 6px;
+    }
+
+    .score-pill small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .score-pill b {
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+
     footer {
       text-align: center;
       font-size: 0.82rem;
       color: var(--muted);
       margin-top: 32px;
       padding: 0 16px;
-    }
-
-    .pagination {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-top: 16px;
     }
   </style>
 </head>
@@ -377,17 +498,12 @@
       para consultar o cronograma e as Convocações de Matrícula.
     </div>
 
-    <div class="upload-card" id="dropZone">
-      <h2>Carregar Listagens de Resultado Final (.csv)</h2>
-      <p>
-        Selecione ou arraste os arquivos <strong>Resultado Centro - FINAL.csv</strong> e
-        <strong>Resultado Fazenda - FINAL.csv</strong>.<br />
-        Os dados são processados 100% no seu navegador (nenhum dado é enviado para a internet).
-      </p>
-      <input type="file" id="fileInput" accept=".csv" multiple />
-      <button class="btn" onclick="document.getElementById('fileInput').click()">Selecionar arquivos CSV</button>
-      <button class="btn btn-secondary" id="clearBtn" style="display:none;" onclick="limparBase()">Limpar base</button>
-      <div id="loadStatus" style="margin-top: 10px; font-size: 0.86rem; color: #166534; font-weight: 600;"></div>
+    <div class="status-banner" id="statusBanner">
+      <div class="status-left">
+        <div class="spinner" id="statusSpinner"></div>
+        <span id="statusText">Carregando dados diretamente das planilhas do Google Drive...</span>
+      </div>
+      <button class="btn btn-secondary" id="retryBtn" style="display:none;" onclick="carregarDoDrive()">Tentar novamente</button>
     </div>
 
     <div class="stats-row">
@@ -422,7 +538,8 @@
     </section>
 
     <div class="results-info">
-      <span id="resultsCount">Aguardando carregamento dos arquivos CSV...</span>
+      <span id="resultsCount">Aguardando carregamento das planilhas...</span>
+      <span style="font-size: 0.8rem;">Clique em qualquer linha para ver as notas detalhadas.</span>
     </div>
 
     <div class="table-wrap">
@@ -444,7 +561,7 @@
         <tbody id="resultsBody">
           <tr>
             <td colspan="10" class="empty-state">
-              Nenhum dado carregado ainda. Clique em <strong>"Selecionar arquivos CSV"</strong> acima para carregar as listas do Resultado Final.
+              Buscando listagens oficiais no Google Drive...
             </td>
           </tr>
         </tbody>
@@ -481,19 +598,37 @@
   </main>
 
   <footer>
-    Dados extraídos oficialmente das listagens de Resultado Final — IFTM Processo Seletivo Cursos Técnicos Integrados 2027 (Campi Uberlândia e Uberlândia Centro).
+    Dados carregados diretamente das listagens de Resultado Final — IFTM Processo Seletivo Cursos Técnicos Integrados 2027 (Campi Uberlândia e Uberlândia Centro).
   </footer>
 
+  <!-- Modal de detalhes -->
+  <div class="modal-backdrop" id="detailModal" onclick="fecharModalSeFundo(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalNome">Detalhes do Candidato</h3>
+        <button class="modal-close" onclick="fecharModal()" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="detail-grid" id="modalInfo"></div>
+      <div class="scores-box" id="modalScores"></div>
+    </div>
+  </div>
+
   <script>
+    // IDs das planilhas/CSVs compartilhados no Google Drive
+    const DRIVE_FILES = [
+      { nome: "Uberlândia Centro", id: "1XBsF5MA56Vcfn91cOU6u0bpMkXcJ8GC8" },
+      { nome: "Uberlândia Fazenda", id: "1nfYbFMr8IT9WAFdTuzvsOdiMygWYV7om" }
+    ];
+
     let CANDIDATOS = [];
     let FILTRADOS = [];
     let paginaAtual = 1;
     const ITENS_POR_PAGINA = 50;
 
-    const fileInput = document.getElementById("fileInput");
-    const dropZone = document.getElementById("dropZone");
-    const loadStatus = document.getElementById("loadStatus");
-    const clearBtn = document.getElementById("clearBtn");
+    const statusBanner = document.getElementById("statusBanner");
+    const statusSpinner = document.getElementById("statusSpinner");
+    const statusText = document.getElementById("statusText");
+    const retryBtn = document.getElementById("retryBtn");
 
     const searchInput = document.getElementById("searchInput");
     const campusFilter = document.getElementById("campusFilter");
@@ -507,66 +642,93 @@
     const prevPage = document.getElementById("prevPage");
     const nextPage = document.getElementById("nextPage");
 
-    // Tenta carregar automaticamente se estiverem na mesma pasta via servidor HTTP local
-    window.addEventListener("DOMContentLoaded", () => {
-      const arquivosPadrao = [
-        "Resultado Fazenda - FINAL.csv",
-        "Resultado Centro - FINAL.csv"
+    // Tenta baixar o arquivo público do Google Drive contornando CORS via proxies públicos
+    async function baixarArquivoDrive(fileId) {
+      const directUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+      const userContentUrl = `https://drive.usercontent.google.com/download?id=${fileId}&export=download`;
+
+      const tentativas = [
+        `https://corsproxy.io/?url=${encodeURIComponent(directUrl)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(directUrl)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(directUrl)}`,
+        `https://corsproxy.io/?url=${encodeURIComponent(userContentUrl)}`
       ];
-      Promise.all(
-        arquivosPadrao.map(nome =>
-          fetch(nome).then(r => (r.ok ? r.text() : null)).catch(() => null)
-        )
-      ).then(conteudos => {
-        const validos = conteudos.filter(Boolean);
-        if (validos.length > 0) {
-          CANDIDATOS = [];
-          validos.forEach(txt => processarCSV(txt));
-          atualizarInterfaceAposCarga(validos.length);
-        }
-      });
-    });
 
-    fileInput.addEventListener("change", (e) => {
-      lerArquivos(e.target.files);
-    });
-
-    dropZone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      dropZone.classList.add("dragover");
-    });
-
-    dropZone.addEventListener("dragleave", () => {
-      dropZone.classList.remove("dragover");
-    });
-
-    dropZone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      dropZone.classList.remove("dragover");
-      lerArquivos(e.dataTransfer.files);
-    });
-
-    function lerArquivos(files) {
-      if (!files || files.length === 0) return;
-      let lidos = 0;
-      const total = files.length;
-
-      Array.from(files).forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          processarCSV(ev.target.result);
-          lidos++;
-          if (lidos === total) {
-            atualizarInterfaceAposCarga(total);
+      let ultimoErro = null;
+      for (const url of tentativas) {
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const texto = await resp.text();
+          // Verifica se retornou realmente o CSV e não uma página HTML de erro/aviso
+          if (texto.includes("Uberlândia") && texto.includes(";")) {
+            return texto;
           }
-        };
-        reader.readAsText(file, "utf-8");
-      });
+          throw new Error("Resposta recebida não parece ser o CSV esperado.");
+        } catch (err) {
+          ultimoErro = err;
+        }
+      }
+      throw ultimoErro || new Error("Não foi possível baixar o arquivo do Google Drive.");
+    }
+
+    async function carregarDoDrive() {
+      CANDIDATOS = [];
+      FILTRADOS = [];
+      statusBanner.className = "status-banner";
+      statusSpinner.style.display = "block";
+      retryBtn.style.display = "none";
+      statusText.textContent = "Carregando dados diretamente das planilhas do Google Drive...";
+
+      resultsBody.innerHTML = `
+        <tr>
+          <td colspan="10" class="empty-state">Buscando listagens oficiais no Google Drive...</td>
+        </tr>`;
+
+      const erros = [];
+      await Promise.all(
+        DRIVE_FILES.map(async (arq) => {
+          try {
+            const csvTexto = await baixarArquivoDrive(arq.id);
+            processarCSV(csvTexto);
+          } catch (err) {
+            console.error(`Erro ao carregar ${arq.nome}:`, err);
+            erros.push(arq.nome);
+          }
+        })
+      );
+
+      statusSpinner.style.display = "none";
+
+      if (CANDIDATOS.length === 0) {
+        statusBanner.className = "status-banner error";
+        statusText.textContent =
+          "Não foi possível ler as planilhas diretamente pelo navegador (bloqueio de rede ou CORS do Google Drive).";
+        retryBtn.style.display = "inline-block";
+        resultsCount.textContent = "Erro ao carregar dados.";
+        resultsBody.innerHTML = `
+          <tr>
+            <td colspan="10" class="empty-state">
+              Falha ao baixar os arquivos do Google Drive. Clique em <strong>"Tentar novamente"</strong> acima.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      if (erros.length > 0) {
+        statusBanner.className = "status-banner error";
+        statusText.textContent = `Carregamento parcial: falha ao ler ${erros.join(", ")}. ${CANDIDATOS.length.toLocaleString("pt-BR")} registros carregados.`;
+        retryBtn.style.display = "inline-block";
+      } else {
+        statusBanner.className = "status-banner success";
+        statusText.textContent = `Base atualizada automaticamente do Google Drive (${CANDIDATOS.length.toLocaleString("pt-BR")} inscritos carregados).`;
+      }
+
+      atualizarInterfaceAposCarga();
     }
 
     function processarCSV(texto) {
-      const linhas = texto.replace(/^﻿/, "").split(/?
-/);
+      const linhas = texto.replace(/^\uFEFF/, "").split(/\r?\n/);
       for (let i = 0; i < linhas.length; i++) {
         const linha = linhas[i].trim();
         if (!linha) continue;
@@ -588,38 +750,16 @@
           historia: cols[9] || "",
           geografia: cols[10] || "",
           total: cols[11] || "",
-          grupoInscrito: (cols[12] || "").replace(/\_/g, "_").replace(/\s+/g, ""),
+          grupoInscrito: (cols[12] || "").replace(/\\_/g, "_").replace(/\s+/g, ""),
           classificacao: cols[13] || "",
           situacao: cols[14] || "",
-          grupoChamada: (cols[15] || "").replace(/\_/g, "_").replace(/\s+/g, ""),
+          grupoChamada: (cols[15] || "").replace(/\\_/g, "_").replace(/\s+/g, ""),
           observacao: cols[16] || ""
         });
       }
     }
 
-    function limparBase() {
-      CANDIDATOS = [];
-      FILTRADOS = [];
-      fileInput.value = "";
-      clearBtn.style.display = "none";
-      loadStatus.textContent = "";
-      document.getElementById("statTotal").textContent = "0";
-      document.getElementById("statFazenda").textContent = "0";
-      document.getElementById("statCentro").textContent = "0";
-      popularSelect(campusFilter, [], "Todos os campi");
-      popularSelect(cursoFilter, [], "Todos os cursos");
-      popularSelect(situacaoFilter, [], "Todas as situações");
-      resultsCount.textContent = "Aguardando carregamento dos arquivos CSV...";
-      pagination.style.display = "none";
-      resultsBody.innerHTML = `
-        <tr>
-          <td colspan="10" class="empty-state">
-            Nenhum dado carregado ainda. Clique em <strong>"Selecionar arquivos CSV"</strong> acima para carregar as listas do Resultado Final.
-          </td>
-        </tr>`;
-    }
-
-    function atualizarInterfaceAposCarga(qtdArquivos) {
+    function atualizarInterfaceAposCarga() {
       const fazenda = CANDIDATOS.filter(c => c.campus === "Uberlândia").length;
       const centro = CANDIDATOS.filter(c => c.campus === "Uberlândia Centro").length;
 
@@ -627,19 +767,24 @@
       document.getElementById("statFazenda").textContent = fazenda.toLocaleString("pt-BR");
       document.getElementById("statCentro").textContent = centro.toLocaleString("pt-BR");
 
-      loadStatus.textContent = `${qtdArquivos} arquivo(s) processado(s) — ${CANDIDATOS.length.toLocaleString("pt-BR")} registros carregados.`;
-      clearBtn.style.display = "inline-block";
-
       const campi = [...new Set(CANDIDATOS.map(c => c.campus))].sort();
-      const cursos = [...new Set(CANDIDATOS.map(c => c.curso))].sort();
       const situacoes = [...new Set(CANDIDATOS.map(c => c.situacao))].sort();
 
       popularSelect(campusFilter, campi, "Todos os campi");
-      popularSelect(cursoFilter, cursos, "Todos os cursos");
+      atualizarCursosPorCampus();
       popularSelect(situacaoFilter, situacoes, "Todas as situações");
 
       paginaAtual = 1;
       aplicarFiltros();
+    }
+
+    function atualizarCursosPorCampus() {
+      const campusSelecionado = campusFilter.value;
+      const base = campusSelecionado
+        ? CANDIDATOS.filter(c => c.campus === campusSelecionado)
+        : CANDIDATOS;
+      const cursos = [...new Set(base.map(c => c.curso))].sort();
+      popularSelect(cursoFilter, cursos, "Todos os cursos");
     }
 
     function popularSelect(select, opcoes, placeholder) {
@@ -655,7 +800,7 @@
     }
 
     function normalizar(str) {
-      return (str || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+      return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     }
 
     function aplicarFiltros() {
@@ -721,8 +866,8 @@
       const fim = inicio + ITENS_POR_PAGINA;
       const fatia = FILTRADOS.slice(inicio, fim);
 
-      resultsBody.innerHTML = fatia.map(c => `
-        <tr>
+      resultsBody.innerHTML = fatia.map((c, idx) => `
+        <tr onclick="abrirDetalhes(${inicio + idx})">
           <td>${escapeHtml(c.campus)}</td>
           <td>${escapeHtml(c.curso)}</td>
           <td><strong>${escapeHtml(c.inscricao)}</strong></td>
@@ -746,8 +891,53 @@
       }
     }
 
+    function abrirDetalhes(indiceFiltrado) {
+      const c = FILTRADOS[indiceFiltrado];
+      if (!c) return;
+
+      document.getElementById("modalNome").textContent = c.nome;
+      document.getElementById("modalInfo").innerHTML = `
+        <div class="detail-item"><span>Inscrição</span><strong>${escapeHtml(c.inscricao)}</strong></div>
+        <div class="detail-item"><span>Data de Nascimento</span><strong>${escapeHtml(c.nascimento || "-")}</strong></div>
+        <div class="detail-item"><span>Campus</span><strong>${escapeHtml(c.campus)}</strong></div>
+        <div class="detail-item"><span>Curso</span><strong>${escapeHtml(c.curso)}</strong></div>
+        <div class="detail-item"><span>Situação Geral</span><div>${badgeSituacao(c.situacao)}</div></div>
+        <div class="detail-item"><span>Classificação Geral</span><strong>${escapeHtml(c.classificacao)}º</strong></div>
+        <div class="detail-item"><span>Grupo Inscrito</span><strong>${escapeHtml(c.grupoInscrito || "-")}</strong></div>
+        <div class="detail-item"><span>Grupo de Chamada</span><strong>${escapeHtml(c.grupoChamada || "-")}</strong></div>
+        <div class="detail-item"><span>Bônus Rural</span><strong>${escapeHtml(c.bonusRural || "Não")}</strong></div>
+        <div class="detail-item"><span>Observação</span><strong>${escapeHtml(c.observacao || "-")}</strong></div>
+      `;
+
+      document.getElementById("modalScores").innerHTML = `
+        <div class="score-pill"><small>Língua Portuguesa</small><b>${escapeHtml(c.portugues || "-")}</b></div>
+        <div class="score-pill"><small>Matemática</small><b>${escapeHtml(c.matematica || "-")}</b></div>
+        <div class="score-pill"><small>Ciências</small><b>${escapeHtml(c.ciencias || "-")}</b></div>
+        <div class="score-pill"><small>História</small><b>${escapeHtml(c.historia || "-")}</b></div>
+        <div class="score-pill"><small>Geografia</small><b>${escapeHtml(c.geografia || "-")}</b></div>
+        <div class="score-pill"><small>Nota Total</small><b>${escapeHtml(c.total || "-")}</b></div>
+      `;
+
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function fecharModal() {
+      document.getElementById("detailModal").classList.remove("open");
+    }
+
+    function fecharModalSeFundo(e) {
+      if (e.target.id === "detailModal") fecharModal();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") fecharModal();
+    });
+
     searchInput.addEventListener("input", aplicarFiltros);
-    campusFilter.addEventListener("change", aplicarFiltros);
+    campusFilter.addEventListener("change", () => {
+      atualizarCursosPorCampus();
+      aplicarFiltros();
+    });
     cursoFilter.addEventListener("change", aplicarFiltros);
     situacaoFilter.addEventListener("change", aplicarFiltros);
 
@@ -765,6 +955,8 @@
         renderizarTabela();
       }
     });
+
+    window.addEventListener("DOMContentLoaded", carregarDoDrive);
   </script>
 </body>
 </html>
