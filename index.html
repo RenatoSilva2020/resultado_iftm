@@ -3,20 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resultado Final e Orientações de Matrícula — IFTM Cursos Técnicos Integrados 2027/1</title>
+  <title>Resultado Definitivo e Guia de Matrícula — IFTM Processo Seletivo 2027/1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --iftm-green: #2f9e41;
-      --iftm-dark: #1b5e20;
-      --iftm-light: #e8f5e9;
-      --accent: #0d47a1;
-      --warning-bg: #fff8e1;
-      --warning-border: #ffb300;
-      --bg: #f4f6f8;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --iftm-green-dark: #1f7a30;
+      --iftm-red: #cd191e;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --bg-page: #f3f6f4;
+      --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
     }
 
     * {
@@ -26,113 +31,156 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--slate-800);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
+    /* Header Institucional */
     header {
-      background: linear-gradient(135deg, var(--iftm-dark), var(--iftm-green));
+      background: linear-gradient(135deg, #1b2e28 0%, #243b35 100%);
       color: #fff;
-      padding: 2.5rem 1.25rem;
-      text-align: center;
+      border-bottom: 5px solid var(--iftm-green);
+      position: relative;
+      overflow: hidden;
     }
 
-    header .container {
-      max-width: 1000px;
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 14px;
+      height: 100%;
+      background: var(--iftm-red);
+    }
+
+    .header-container {
+      max-width: 1080px;
       margin: 0 auto;
+      padding: 2rem 1.5rem 2.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
     }
 
-    header .eyebrow {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.9;
-      margin-bottom: 0.5rem;
+    .iftm-logo {
+      background: #ffffff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    header h1 {
-      font-size: 1.9rem;
-      line-height: 1.25;
-      margin-bottom: 0.75rem;
+    .header-text {
+      flex: 1;
+      min-width: 260px;
     }
 
-    header p {
-      font-size: 1.05rem;
-      opacity: 0.95;
-      max-width: 720px;
-      margin: 0 auto 1.25rem;
+    .header-text h1 {
+      font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
 
-    .badges {
+    .header-text .subtitle {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      margin-top: 0.35rem;
+      font-weight: 500;
+    }
+
+    .badge-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 0.5rem;
+      margin-bottom: 0.55rem;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 0.35rem 0.85rem;
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(47, 158, 65, 0.22);
+      border: 1px solid rgba(47, 158, 65, 0.55);
+      color: #86efac;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
-    .badge.highlight {
-      background: #ffffff;
-      color: var(--iftm-dark);
+    .badge-pill.highlight {
+      background: rgba(250, 204, 21, 0.18);
+      border-color: rgba(250, 204, 21, 0.55);
+      color: #fde047;
     }
 
+    /* Main Container */
     main {
-      max-width: 1000px;
-      margin: -1.5rem auto 3rem;
-      padding: 0 1.25rem;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+      flex: 1;
     }
 
-    .alert-box {
-      background: var(--warning-bg);
-      border-left: 5px solid var(--warning-border);
-      border-radius: 8px;
+    /* Matrícula Highlight Banner */
+    .enrollment-hero {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+      border: 1.5px solid #86efac;
+      border-left: 6px solid var(--iftm-green);
+      border-radius: 16px;
       padding: 1.25rem 1.5rem;
       margin-bottom: 1.5rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    }
-
-    .alert-box h2 {
-      font-size: 1.15rem;
-      color: #7c4a00;
-      margin-bottom: 0.35rem;
-    }
-
-    .alert-box p {
-      color: #5c3d00;
-      font-size: 0.98rem;
-    }
-
-    .actions {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1rem;
+      box-shadow: var(--card-shadow);
     }
 
-    .btn {
-      display: inline-block;
+    .enrollment-hero-text h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #065f46;
+      margin-bottom: 0.25rem;
+    }
+
+    .enrollment-hero-text p {
+      font-size: 0.9rem;
+      color: #14532d;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.62rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
       text-decoration: none;
-      padding: 0.65rem 1.2rem;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+      transition: all 0.18s ease;
     }
 
     .btn-primary {
@@ -140,350 +188,1341 @@
       color: #fff;
     }
 
+    .btn-primary:hover {
+      background: var(--iftm-green-dark);
+    }
+
     .btn-secondary {
-      background: var(--accent);
-      color: #fff;
+      background: #fff;
+      color: #065f46;
+      border: 1.5px solid #86efac;
     }
 
-    .card {
-      background: var(--card);
-      border-radius: 10px;
-      padding: 1.75rem;
-      margin-bottom: 1.5rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    .btn-secondary:hover {
+      background: #dcfce7;
     }
 
-    .card h2 {
-      font-size: 1.35rem;
-      color: var(--iftm-dark);
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid var(--iftm-light);
+    /* Search Card */
+    .search-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 1.65rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--slate-200);
+      margin-bottom: 1.75rem;
     }
 
-    .grid-2 {
+    .search-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
+      grid-template-columns: 1.4fr 185px 205px 190px;
+      gap: 0.9rem;
+      align-items: end;
     }
 
-    .info-tile {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.1rem;
+    @media (max-width: 960px) {
+      .search-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
-    .info-tile h3 {
-      font-size: 1.05rem;
-      color: var(--text);
-      margin-bottom: 0.45rem;
+    @media (max-width: 620px) {
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .info-tile p,
-    .info-tile li {
-      font-size: 0.93rem;
-      color: #374151;
+    .field-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
-    .info-tile ul {
-      padding-left: 1.15rem;
-      margin-top: 0.4rem;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.94rem;
-    }
-
-    th,
-    td {
-      text-align: left;
-      padding: 0.75rem 0.65rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: var(--iftm-light);
-      color: var(--iftm-dark);
-      font-weight: 600;
-    }
-
-    tr.highlight-row {
-      background: #f1f8e9;
-      font-weight: 600;
-    }
-
-    .checklist {
-      list-style: none;
-      margin-top: 0.5rem;
-    }
-
-    .checklist li {
+    .input-wrapper {
+      position: relative;
       display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      padding: 0.55rem 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.95rem;
+      align-items: center;
     }
 
-    .checklist li:last-child {
-      border-bottom: none;
+    .input-wrapper svg.search-icon {
+      position: absolute;
+      left: 14px;
+      width: 20px;
+      height: 20px;
+      color: var(--slate-500);
+      pointer-events: none;
     }
 
-    .checklist input[type="checkbox"] {
-      margin-top: 0.25rem;
-      width: 1rem;
-      height: 1rem;
-      accent-color: var(--iftm-green);
+    input[type="text"], select {
+      width: 100%;
+      height: 46px;
+      border: 2px solid var(--slate-200);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--slate-900);
+      background: var(--slate-50);
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"] {
+      padding: 0 40px 0 42px;
+      font-weight: 500;
+    }
+
+    select {
+      padding: 0 12px;
+      font-weight: 500;
       cursor: pointer;
     }
 
-    .campus-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.75rem;
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--iftm-green);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(47, 158, 65, 0.14);
     }
 
-    .campus-pill {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--iftm-green);
-      border-radius: 6px;
-      padding: 0.65rem 0.85rem;
-      font-size: 0.9rem;
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      background: var(--slate-200);
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--slate-700);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .clear-btn:hover {
+      background: #cbd5e1;
+    }
+
+    .search-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--slate-100);
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .stats-chips {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: var(--slate-100);
+      padding: 3px 10px;
+      border-radius: 8px;
       font-weight: 600;
-      color: var(--text);
+      color: var(--slate-700);
+      font-size: 0.79rem;
     }
 
-    .note {
+    /* Results List */
+    .results-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .empty-state {
+      background: #fff;
+      border-radius: 18px;
+      padding: 2.75rem 1.5rem;
+      text-align: center;
+      border: 1px dashed #cbd5e1;
+      color: var(--slate-600);
+    }
+
+    .empty-state h3 {
+      color: var(--slate-800);
+      font-size: 1.12rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Candidate Card */
+    .candidate-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+    }
+
+    .card-top {
+      padding: 1.3rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .candidate-info h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.01em;
+    }
+
+    .candidate-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+    }
+
+    .tag.campus {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .tag.curso {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+
+    .tag.bonus {
+      background: #fefce8;
+      color: #854d0e;
+      border: 1px solid #fde047;
+    }
+
+    /* Status Color Themes */
+    .theme-classificado {
+      --st-bg: #ecfdf5;
+      --st-border: #6ee7b7;
+      --st-text: #065f46;
+      --st-accent: #16a34a;
+      --st-callout: #dcfce7;
+    }
+
+    .theme-excedente1 {
+      --st-bg: #eff6ff;
+      --st-border: #93c5fd;
+      --st-text: #1e3a8a;
+      --st-accent: #2563eb;
+      --st-callout: #dbeafe;
+    }
+
+    .theme-excedente2 {
+      --st-bg: #f5f3ff;
+      --st-border: #c4b5fd;
+      --st-text: #4c1d95;
+      --st-accent: #7c3aed;
+      --st-callout: #ede9fe;
+    }
+
+    .theme-desclassificado {
+      --st-bg: #fef2f2;
+      --st-border: #fca5a5;
+      --st-text: #7f1d1d;
+      --st-accent: #dc2626;
+      --st-callout: #fee2e2;
+    }
+
+    .theme-ausente {
+      --st-bg: #f8fafc;
+      --st-border: #cbd5e1;
+      --st-text: #334155;
+      --st-accent: #475569;
+      --st-callout: #e2e8f0;
+    }
+
+    .status-badge {
+      padding: 0.48rem 0.95rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      background: var(--st-bg);
+      color: var(--st-text);
+      border: 1.5px solid var(--st-border);
+    }
+
+    .card-body {
+      padding: 1.35rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.4rem;
+    }
+
+    @media (max-width: 800px) {
+      .card-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .interpretation-box {
+      background: var(--st-bg);
+      border: 1.5px solid var(--st-border);
+      border-left: 6px solid var(--st-accent);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .interp-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .interp-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .interp-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--st-text);
+    }
+
+    .interp-desc {
+      font-size: 0.9rem;
+      color: var(--slate-800);
+      line-height: 1.55;
+    }
+
+    .interp-action {
+      background: var(--st-callout);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.85rem;
+      color: var(--st-text);
+      font-weight: 600;
+    }
+
+    .interp-action strong {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+    }
+
+    .doc-checklist-inline {
+      background: #ffffff;
+      border: 1px solid var(--st-border);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.83rem;
+      color: var(--slate-700);
+    }
+
+    .doc-checklist-inline h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--st-text);
+      margin-bottom: 0.4rem;
+    }
+
+    .doc-checklist-inline ul {
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .obs-alert {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 0.6rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Scores & Ranking Panel */
+    .details-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+
+    .kpi-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 11px;
+      padding: 0.62rem 0.5rem;
+      text-align: center;
+    }
+
+    .kpi-box .kpi-label {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--slate-500);
+      display: block;
+    }
+
+    .kpi-box .kpi-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+    }
+
+    @media (max-width: 460px) {
+      .scores-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .score-item {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 9px;
+      padding: 0.45rem 0.35rem;
+      text-align: center;
+    }
+
+    .score-item span {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    .score-item strong {
+      font-size: 0.9rem;
+      color: var(--slate-800);
+    }
+
+    .extra-meta {
+      font-size: 0.82rem;
+      color: var(--slate-600);
+      background: var(--slate-50);
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    /* Info Sections */
+    .info-section {
+      margin-top: 2rem;
+      background: #fff;
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--slate-200);
+    }
+
+    .info-section h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 0.35rem;
+    }
+
+    .info-section > p {
+      font-size: 0.91rem;
+      color: var(--slate-600);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Timeline Table */
+    .timeline-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--slate-200);
+    }
+
+    .timeline-table th, .timeline-table td {
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .timeline-table th {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .timeline-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .timeline-table tr.row-highlight {
+      background: #ecfdf5;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    .status-dot {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .dot-done {
+      background: var(--slate-200);
+      color: var(--slate-700);
+    }
+
+    .dot-now {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .dot-next {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* Documents & Quotas Grid */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .info-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+
+    .info-box h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 0.55rem;
+    }
+
+    .info-box ul {
+      padding-left: 1.2rem;
       font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 0.75rem;
+      color: var(--slate-700);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
     }
 
+    .quota-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    .quota-item {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.82rem;
+    }
+
+    .quota-item strong {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #065f46;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      font-size: 0.78rem;
+    }
+
+    /* Guide Cards */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+
+    .guide-card {
+      border-radius: 14px;
+      padding: 1.1rem;
+      background: var(--st-bg);
+      border: 1.5px solid var(--st-border);
+    }
+
+    .guide-card h4 {
+      color: var(--st-text);
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .guide-card p {
+      font-size: 0.84rem;
+      color: var(--slate-700);
+      margin-bottom: 0.65rem;
+    }
+
+    .guide-card .mini-badge {
+      display: inline-block;
+      background: var(--st-callout);
+      color: var(--st-text);
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 6px;
+    }
+
+    /* Contacts & Notice */
     .contacts-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .contact-card {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+      font-size: 0.86rem;
+      color: var(--slate-700);
+    }
+
+    .contact-card h4 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-card a {
+      color: #0369a1;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-card a:hover {
+      text-decoration: underline;
+    }
+
+    .notice-banner {
+      margin-top: 1.25rem;
+      background: #e0f2fe;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      color: #0c4a6e;
+      font-size: 0.88rem;
+    }
+
+    .notice-banner a {
+      color: #0369a1;
+      font-weight: 700;
+      text-decoration: underline;
     }
 
     footer {
       text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      padding: 1.5rem 1rem 2.5rem;
-    }
-
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 1.5rem;
-      }
-      th, td {
-        padding: 0.6rem 0.45rem;
-        font-size: 0.86rem;
-      }
+      padding: 1.5rem 1rem;
+      font-size: 0.82rem;
+      color: var(--slate-500);
+      border-top: 1px solid var(--slate-200);
+      background: #fff;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="container">
-      <div class="eyebrow">Instituto Federal do Triângulo Mineiro (IFTM) • Edital nº 15/2026</div>
-      <h1>Resultado Final e Orientações de Matrícula</h1>
-      <p>Cursos Técnicos Integrados ao Ensino Médio — Ingresso 2027/1 (Realizado pela Fundação CefetMinas)</p>
-      <div class="badges">
-        <span class="badge">Inscrições Encerradas</span>
-        <span class="badge">Gabarito Definitivo Divulgado</span>
-        <span class="badge highlight">Resultado Definitivo Divulgado (18/12/2026)</span>
+    <div class="header-container">
+      <div class="iftm-logo" aria-label="Logo IFTM">
+        <svg width="44" height="58" viewBox="0 0 44 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="7" cy="7" r="6" fill="#cd191e"/>
+          <rect x="16" y="1" width="12" height="12" rx="2.5" fill="#2f9e41"/>
+          <rect x="31" y="1" width="12" height="12" rx="2.5" fill="#2f9e41"/>
+          <rect x="1" y="16" width="12" height="12" rx="2.5" fill="#2f9e41"/>
+          <rect x="16" y="16" width="12" height="12" rx="2.5" fill="#2f9e41"/>
+          <rect x="1" y="31" width="12" height="12" rx="2.5" fill="#2f9e41"/>
+          <rect x="16" y="31" width="12" height="12" rx="2.5" fill="#2f9e41"/>
+          <rect x="31" y="31" width="12" height="12" rx="2.5" fill="#2f9e41"/>
+          <rect x="1" y="46" width="12" height="12" rx="2.5" fill="#2f9e41"/>
+          <rect x="16" y="46" width="12" height="12" rx="2.5" fill="#2f9e41"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <div class="badge-row">
+          <span class="badge-pill">Resultado Definitivo • 18/12/2026</span>
+          <span class="badge-pill highlight">Edital nº 15/2026 • Cursos Técnicos Integrados 2027/1</span>
+        </div>
+        <h1>IFTM — Consulta de Resultado Final e Matrícula</h1>
+        <p class="subtitle">Campi Uberlândia e Uberlândia Centro • Execução: Fundação CEFETMINAS (FCM)</p>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Destaque principal -->
-    <section class="alert-box">
-      <h2>Atenção: Convocação para Matrícula a partir de 06/01/2027</h2>
-      <p>
-        O <strong>Resultado Definitivo</strong> foi divulgado em <strong>18/12/2026</strong>.
-        A convocação para matrícula terá início a partir de <strong>06/01/2027</strong>.
-        Leia atentamente o informativo de matrícula do seu campus e organize desde já toda a documentação exigida no Edital nº 15/2026.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://iftm.edu.br/editais/ingresso/tecnico-ensino-medio/20260921/cursos-tecnicos-integrados-2027-1-realizado-pela-fundacao-cefetminas" target="_blank" rel="noopener noreferrer">
-          Acessar Página Oficial no IFTM
+    <!-- Destaque de Matrícula -->
+    <section class="enrollment-hero" aria-label="Aviso oficial de matrícula">
+      <div class="enrollment-hero-text">
+        <h2>📅 Convocação para Matrícula a partir de 06/01/2027</h2>
+        <p>
+          O <strong>Resultado Definitivo</strong> foi divulgado em <strong>18/12/2026</strong>.
+          Candidatos classificados devem ler atentamente o <strong>Informativo de Matrícula</strong> e já organizar toda a documentação exigida pelo Edital nº 15/2026 (retificado).
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-link btn-primary" href="https://iftm.edu.br/editais/ingresso/tecnico-ensino-medio/20260921/cursos-tecnicos-integrados-2027-1-realizado-pela-fundacao-cefetminas" target="_blank" rel="noopener">
+          Página Oficial do Edital (IFTM) ↗
         </a>
-        <a class="btn btn-secondary" href="https://concurso.fundacaocefetminas.org.br/site/processo_seletivo_detalhes.aspx?id=79939B7EB99DC22B" target="_blank" rel="noopener noreferrer">
-          Área da Fundação CefetMinas (FCM)
+        <a class="btn-link btn-secondary" href="https://concurso.fundacaocefetminas.org.br/site/processo_seletivo_detalhes.aspx?id=79939B7EB99DC22B" target="_blank" rel="noopener">
+          Portal Fundação CEFETMINAS ↗
         </a>
       </div>
     </section>
 
-    <!-- Orientações de acordo com a situação -->
-    <section class="card">
-      <h2>O que fazer de acordo com a sua situação no Resultado Final?</h2>
-      <div class="grid-2">
-        <div class="info-tile">
-          <h3>✅ Aprovado(a) dentro do número de vagas</h3>
-          <p>Se o seu nome consta na classificação dentro das vagas ofertadas para o curso/modalidade:</p>
-          <ul>
-            <li>Acompanhe a publicação do <strong>informativo de matrícula</strong> a partir de <strong>06/01/2027</strong> no portal do IFTM.</li>
-            <li>Separe previamente todos os documentos e declarações exigidos no Edital nº 15/2026 (retificado).</li>
-            <li>Fique atento aos prazos: o não envio da documentação no período previsto implica perda da vaga.</li>
-          </ul>
+    <!-- Painel de Busca -->
+    <section class="search-card" aria-label="Formulário de busca de candidato">
+      <div class="search-grid">
+        <div class="field-group">
+          <label for="searchInput">Nome do Candidato ou Nº de Inscrição</label>
+          <div class="input-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Digite seu nome completo, parte do nome ou inscrição..." autocomplete="off" />
+            <button type="button" id="clearBtn" class="clear-btn" title="Limpar busca">✕</button>
+          </div>
         </div>
-        <div class="info-tile">
-          <h3>⏳ Classificado(a) em Lista de Espera / Excedente</h3>
-          <p>Se você foi classificado(a) além do limite inicial de vagas:</p>
-          <ul>
-            <li>Acompanhe regularmente o site do IFTM após o dia <strong>06/01/2027</strong> para futuras chamadas.</li>
-            <li>Caso haja desistências ou indeferimentos de matrícula, novos candidatos são convocados seguindo a ordem de classificação.</li>
-            <li>Mantenha seus documentos prontos para agilizar o envio caso seja convocado(a).</li>
-          </ul>
+
+        <div class="field-group">
+          <label for="campusFilter">Campus</label>
+          <select id="campusFilter">
+            <option value="">Todos os Campi</option>
+            <option value="Uberlândia">Campus Uberlândia</option>
+            <option value="Uberlândia Centro">Campus Uberlândia Centro</option>
+          </select>
         </div>
+
+        <div class="field-group">
+          <label for="cursoFilter">Curso</label>
+          <select id="cursoFilter">
+            <option value="">Todos os Cursos</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="situacaoFilter">Situação</label>
+          <select id="situacaoFilter">
+            <option value="">Todas as Situações</option>
+            <option value="Classificado">Classificado</option>
+            <option value="Excedente 1ª Opção">Excedente 1ª Opção</option>
+            <option value="Excedente 2ª Opção">Excedente 2ª Opção</option>
+            <option value="Desclassificado">Desclassificado</option>
+            <option value="Ausente">Ausente</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="search-meta">
+        <span id="resultCountText">Digite pelo menos 2 letras do nome, o número de inscrição ou selecione um filtro.</span>
+        <div class="stats-chips" id="statsChips"></div>
       </div>
     </section>
 
-    <!-- Cronograma oficial consolidado -->
-    <section class="card">
-      <h2>Cronograma Resumido do Processo Seletivo</h2>
-      <table>
+    <!-- Resultados -->
+    <section id="resultsArea" class="results-container" aria-live="polite">
+      <div class="empty-state">
+        <h3>Consulte sua situação no Resultado Definitivo</h3>
+        <p>Pesquise pelo seu nome ou número de inscrição acima para ver sua classificação final, notas por disciplina e o checklist de documentos para o seu grupo.</p>
+      </div>
+    </section>
+
+    <!-- Cronograma Oficial -->
+    <section class="info-section" aria-label="Cronograma oficial do processo seletivo">
+      <h3>🗓️ Cronograma Oficial e Datas Importantes</h3>
+      <p>Datas consolidadas conforme as publicações oficiais do IFTM e da Fundação CEFETMINAS (Edital nº 15/2026).</p>
+
+      <table class="timeline-table">
         <thead>
           <tr>
             <th>Data</th>
-            <th>Etapa / Publicação</th>
-            <th>Observação</th>
+            <th>Etapa / Evento</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>21/09/2026</td>
-            <td>Publicação do Edital nº 15/2026 e Manual do(a) Candidato(a)</td>
-            <td>Anexos editáveis publicados em 23/09/2026</td>
-          </tr>
-          <tr>
             <td>23/09/2026 a 05/11/2026</td>
-            <td>Período de Inscrições</td>
-            <td>Pagamento da taxa prorrogado para 10/11/2026</td>
-          </tr>
-          <tr>
-            <td>30/09/2026</td>
-            <td>Edital nº 15/2026 (Retificado) e Anexos Retificados</td>
-            <td>Versão vigente com as regras do certame</td>
+            <td>Período de Inscrições (pagamento prorrogado até 10/11/2026 pelo Comunicado nº 2)</td>
+            <td><span class="status-dot dot-done">Encerrado</span></td>
           </tr>
           <tr>
             <td>29/11/2026</td>
             <td>Aplicação da Prova Objetiva</td>
-            <td>Caderno e gabarito preliminar divulgados em 30/11/2026</td>
+            <td><span class="status-dot dot-done">Realizada</span></td>
           </tr>
           <tr>
             <td>07/12/2026</td>
-            <td>Gabarito Definitivo</td>
-            <td>Publicado no site da FCM e do IFTM</td>
+            <td>Divulgação do Gabarito Definitivo</td>
+            <td><span class="status-dot dot-done">Divulgado</span></td>
           </tr>
           <tr>
             <td>14/12/2026</td>
-            <td>Resultado Preliminar</td>
-            <td>Período de recursos via Área do(a) Candidato(a)</td>
+            <td>Divulgação do Resultado Preliminar e abertura de recursos na Área do Candidato (FCM)</td>
+            <td><span class="status-dot dot-done">Encerrado</span></td>
           </tr>
-          <tr class="highlight-row">
+          <tr class="row-highlight">
             <td>18/12/2026</td>
-            <td>Resultado Definitivo</td>
-            <td>Divulgado oficialmente</td>
+            <td>Divulgação do Resultado Definitivo (Final)</td>
+            <td><span class="status-dot dot-now">Divulgado</span></td>
           </tr>
-          <tr class="highlight-row">
+          <tr>
+            <td>Até 23/12/2026</td>
+            <td>Disponibilidade do Comprovante Definitivo de Inscrição (CDI) na Área do Candidato (FCM)</td>
+            <td><span class="status-dot dot-next">Em aberto</span></td>
+          </tr>
+          <tr class="row-highlight">
             <td>A partir de 06/01/2027</td>
-            <td>Convocação para Matrícula</td>
-            <td>Acompanhar informativo de matrícula e prazos no IFTM</td>
+            <td>Convocação para Matrícula (1ª Chamada e posteriores, conforme Informativo de Matrícula)</td>
+            <td><span class="status-dot dot-next">Próxima etapa</span></td>
           </tr>
         </tbody>
       </table>
     </section>
 
-    <!-- Checklist de documentação -->
-    <section class="card">
-      <h2>Checklist: Documentação e Declarações (Anexos do Edital)</h2>
-      <p style="font-size: 0.94rem; color: var(--muted); margin-bottom: 0.5rem;">
-        Marque os itens abaixo para se organizar antes da abertura das matrículas (em 06/01/2027). Confira sempre o <strong>informativo oficial de matrícula</strong> do seu campus para a lista exata e o formato de envio.
+    <!-- Documentação e Anexos -->
+    <section class="info-section" aria-label="Documentos e declarações para matrícula">
+      <h3>📄 Documentação e Declarações Oficiais para Matrícula</h3>
+      <p>
+        Os candidatos classificados devem organizar a documentação com antecedência. As declarações editáveis (.docx) e o <strong>Informativo de Matrícula</strong> completo estão disponíveis na página oficial do Edital nº 15/2026 no portal do IFTM.
       </p>
-      <ul class="checklist">
-        <li>
-          <input type="checkbox" id="doc1" />
-          <label for="doc1">Documento de identificação oficial (RG) e CPF do(a) candidato(a) — e do responsável legal, se menor de 18 anos.</label>
-        </li>
-        <li>
-          <input type="checkbox" id="doc2" />
-          <label for="doc2">Histórico escolar do Ensino Fundamental ou declaração de conclusão (conforme exigido no edital).</label>
-        </li>
-        <li>
-          <input type="checkbox" id="doc3" />
-          <label for="doc3">Comprovante de endereço atualizado.</label>
-        </li>
-        <li>
-          <input type="checkbox" id="doc4" />
-          <label for="doc4"><strong>Declaração Socioeconômica</strong> (modelo editável nos anexos do Edital nº 15/2026), para candidatos de vagas reservadas por renda.</label>
-        </li>
-        <li>
-          <input type="checkbox" id="doc5" />
-          <label for="doc5"><strong>Declaração de Estudo em Escola Pública</strong> (ou <strong>Declaração de Bolsista em Escola Particular</strong>, se aplicável).</label>
-        </li>
-        <li>
-          <input type="checkbox" id="doc6" />
-          <label for="doc6"><strong>Declaração de Estudo em Escola Rural</strong> (se concorrente a reserva específica prevista no edital).</label>
-        </li>
-      </ul>
-      <p class="note">
-        Os modelos editáveis (<code>.docx</code>) das declarações acima estão disponíveis na página oficial do edital no portal do IFTM.
-      </p>
-    </section>
 
-    <!-- Campi participantes -->
-    <section class="card">
-      <h2>Campi do IFTM Participantes</h2>
-      <div class="campus-grid">
-        <div class="campus-pill">Campus Campina Verde</div>
-        <div class="campus-pill">Campus Ituiutaba</div>
-        <div class="campus-pill">Campus Paracatu</div>
-        <div class="campus-pill">Campus Patos de Minas</div>
-        <div class="campus-pill">Campus Patrocínio</div>
-        <div class="campus-pill">Campus Sete Lagoas</div>
-        <div class="campus-pill">Campus Uberaba</div>
-        <div class="campus-pill">Campus Uberaba Parque Tecnológico</div>
-        <div class="campus-pill">Campus Uberlândia</div>
-        <div class="campus-pill">Campus Uberlândia Centro</div>
-      </div>
-      <p class="note">
-        Confira o PDF do resultado final específico do seu campus diretamente nas páginas oficiais da Fundação CefetMinas ou do IFTM.
-      </p>
-    </section>
-
-    <!-- Contatos oficiais -->
-    <section class="card">
-      <h2>Canais Oficiais para Dúvidas</h2>
-      <div class="contacts-grid">
-        <div class="info-tile">
-          <h3>COPESE | IFTM Reitoria (Acompanhamento)</h3>
-          <p><strong>Telefones:</strong> (34) 3326-1135 / 3326-1148</p>
-          <p><strong>E-mail:</strong> ingresso@iftm.edu.br</p>
+      <div class="two-col-grid">
+        <div class="info-box">
+          <h4>Anexos Editáveis Disponíveis no Edital nº 15/2026 (.docx)</h4>
+          <ul>
+            <li><strong>Declaração Socioeconômica:</strong> obrigatória para candidatos convocados em cotas de renda familiar bruta per capita igual ou inferior a 1 salário mínimo (grupos <code>LB_*</code>).</li>
+            <li><strong>Declaração de Estudo em Escola Pública:</strong> para candidatos que cursaram integralmente o Ensino Fundamental em escolas públicas (grupos <code>LI_*</code> e <code>LB_*</code>).</li>
+            <li><strong>Declaração de Bolsista em Escola Particular:</strong> quando aplicável conforme critérios previstos no Edital nº 15/2026.</li>
+            <li><strong>Declaração de Estudo em Escola Rural:</strong> exigida para comprovação do bônus de <strong>20%</strong> (candidatos contemplados com acréscimo de pontuação).</li>
+          </ul>
         </div>
-        <div class="info-tile">
-          <h3>Fundação CefetMinas (Unidade Executora)</h3>
+
+        <div class="info-box">
+          <h4>Recomendações Antes da Convocação (06/01/2027)</h4>
+          <ul>
+            <li>Leia integralmente o <strong>Informativo de Matrícula</strong> e o <strong>Edital nº 15/2026 (retificado)</strong> para conferir a lista completa de documentos pessoais, escolares e prazos exatos de envio/entrega.</li>
+            <li>Guarde o <strong>Comprovante Definitivo de Inscrição (CDI)</strong> disponível no site da Fundação CEFETMINAS até <strong>23/12/2026</strong>.</li>
+            <li>Candidatos convocados por <strong>Cotas PPI, PcD ou Quilombola</strong> devem ficar atentos às bancas/comissões de verificação e laudos exigidos no edital.</li>
+            <li>Candidatos <strong>Excedentes</strong> devem acompanhar continuamente o portal do IFTM após 06/01/2027 para eventuais novas chamadas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 style="margin-top: 1.35rem; margin-bottom: 0.45rem; font-size: 0.95rem; color: var(--slate-900);">
+        Siglas dos Grupos de Vagas (Ampla Concorrência e Cotas)
+      </h4>
+      <div class="quota-list">
+        <div class="quota-item"><strong>AC</strong><br/>Ampla Concorrência (todos os candidatos).</div>
+        <div class="quota-item"><strong>PCD</strong><br/>Pessoa com Deficiência (ampla/geral).</div>
+        <div class="quota-item"><strong>LI_EP</strong><br/>Escola Pública — Independente de Renda.</div>
+        <div class="quota-item"><strong>LI_PPI</strong><br/>Escola Pública — Pretos, Pardos ou Indígenas (independente de renda).</div>
+        <div class="quota-item"><strong>LI_PCD</strong><br/>Escola Pública — Pessoa com Deficiência (independente de renda).</div>
+        <div class="quota-item"><strong>LB_EP</strong><br/>Escola Pública — Baixa Renda.</div>
+        <div class="quota-item"><strong>LB_PPI</strong><br/>Escola Pública — Baixa Renda + Pretos, Pardos ou Indígenas.</div>
+        <div class="quota-item"><strong>LB_PCD</strong><br/>Escola Pública — Baixa Renda + Pessoa com Deficiência.</div>
+        <div class="quota-item"><strong>LB_Q / LI_Q</strong><br/>Escola Pública — Quilombolas (com ou sem critério de baixa renda).</div>
+      </div>
+    </section>
+
+    <!-- Guia Prático das Situações -->
+    <section class="info-section" aria-label="Guia de interpretação da situação do candidato">
+      <h3>🧭 Guia Prático: O que significa cada Situação no Resultado Definitivo?</h3>
+      <p>Entenda exatamente qual é a sua condição após a divulgação do Resultado Definitivo em 18/12/2026.</p>
+
+      <div class="guide-grid">
+        <div class="guide-card theme-classificado">
+          <h4>🏅 Classificado (1ª Opção)</h4>
+          <p>Você alcançou nota e classificação dentro do número de vagas imediatas para o curso escolhido como 1ª opção no grupo indicado em "Grupo de Chamada".</p>
+          <span class="mini-badge">VAGA GARANTIDA NA 1ª CHAMADA! Aguarde a convocação a partir de 06/01/2027 e prepare seus documentos.</span>
+        </div>
+
+        <div class="guide-card theme-excedente1">
+          <h4>⏳ Excedente (1ª Opção)</h4>
+          <p>Você foi aprovado na prova, mas sua posição ficou além das vagas imediatas. Seu nome compõe a lista de espera (cadastro de reserva) da 1ª opção.</p>
+          <span class="mini-badge">LISTA DE ESPERA! Acompanhe as chamadas subsequentes no portal do IFTM após 06/01/2027.</span>
+        </div>
+
+        <div class="guide-card theme-excedente2">
+          <h4>🔀 Excedente (2ª Opção)</h4>
+          <p>Você não obteve vaga imediata na 1ª opção e integra a lista de espera para o curso escolhido como 2ª opção, conforme regras do Edital nº 15/2026.</p>
+          <span class="mini-badge">CHANCE NA 2ª OPÇÃO! Pode ser convocado caso sobrem vagas após o esgotamento da 1ª opção.</span>
+        </div>
+
+        <div class="guide-card theme-desclassificado">
+          <h4>⚠️ Desclassificado</h4>
+          <p>O candidato não atendeu aos critérios mínimos de pontuação ou descumpriu requisitos eliminatórios previstos no Edital nº 15/2026.</p>
+          <span class="mini-badge">ELIMINADO DO CERTAME. Não concorre às chamadas de matrícula deste processo seletivo.</span>
+        </div>
+
+        <div class="guide-card theme-ausente">
+          <h4>❌ Ausente</h4>
+          <p>O candidato inscrito não compareceu ao local de prova na data de aplicação (29/11/2026).</p>
+          <span class="mini-badge">NÃO PARTICIPOU DA PROVA. Eliminado por ausência.</span>
+        </div>
+      </div>
+
+      <!-- Contatos Oficiais -->
+      <div class="contacts-grid">
+        <div class="contact-card">
+          <h4>🏛️ Acompanhamento: COPESE | IFTM Reitoria</h4>
+          <p><strong>Telefones:</strong> (34) 3326-1135 / (34) 3326-1148</p>
+          <p><strong>E-mail:</strong> <a href="mailto:ingresso@iftm.edu.br">ingresso@iftm.edu.br</a></p>
+          <p><strong>Portal:</strong> <a href="https://iftm.edu.br/editais/ingresso/tecnico-ensino-medio/20260921/cursos-tecnicos-integrados-2027-1-realizado-pela-fundacao-cefetminas" target="_blank" rel="noopener">Página do Edital nº 15/2026</a></p>
+        </div>
+
+        <div class="contact-card">
+          <h4>🏢 Unidade Executora: Fundação CEFETMINAS (FCM)</h4>
           <p><strong>Telefone:</strong> (31) 3314-5222 (das 9h às 16h)</p>
-          <p><strong>E-mail:</strong> concursopublico@fundacaocefetminas.org.br</p>
-          <p><strong>Endereço:</strong> Rua Alpes, 467, Nova Suíça, Belo Horizonte/MG — CEP 30.421-145</p>
+          <p><strong>E-mail:</strong> <a href="mailto:concursopublico@fundacaocefetminas.org.br">concursopublico@fundacaocefetminas.org.br</a></p>
+          <p><strong>Endereço:</strong> Rua Alpes, 467, Nova Suíça — Belo Horizonte/MG</p>
+        </div>
+      </div>
+
+      <div class="notice-banner">
+        <span style="font-size: 1.45rem;">📢</span>
+        <div>
+          <strong>Atenção:</strong> Esta página é um facilitador de consulta. A validação oficial de convocação, prazos e documentos de matrícula deve ser sempre conferida diretamente no portal do IFTM (<a href="https://iftm.edu.br/editais/ingresso/tecnico-ensino-medio/20260921/cursos-tecnicos-integrados-2027-1-realizado-pela-fundacao-cefetminas" target="_blank" rel="noopener">Edital nº 15/2026</a>) e na <a href="https://concurso.fundacaocefetminas.org.br/site/processo_seletivo_detalhes.aspx?id=79939B7EB99DC22B" target="_blank" rel="noopener">Fundação CEFETMINAS</a>.
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    Página informativa compilada com base nas publicações oficiais do Edital nº 15/2026 — IFTM / Fundação CefetMinas.
-    Em caso de divergência, prevalecem sempre as informações dos portais oficiais.
+    IFTM — Processo Seletivo Cursos Técnicos Integrados 2027/1 (Edital nº 15/2026) • Campi Uberlândia e Uberlândia Centro • Resultado Definitivo divulgado em 18/12/2026.
   </footer>
 
+  <script>
+    // =========================================================================
+    // BASE DE CANDIDATOS
+    // Índices:
+    // 0:campus, 1:curso, 2:inscricao, 3:nome, 4:nascimento, 5:bonus,
+    // 6:lp, 7:mt, 8:cn, 9:hi, 10:ge, 11:total, 12:grupo_inscrito,
+    // 13:classificacao, 14:situacao, 15:grupo_chamada, 16:observacao
+    //
+    // SUBSTITUA O ARRAY ABAIXO PELA SUA LISTA COMPLETA DE CANDIDATOS
+    // (preferencialmente já atualizada com o Resultado Definitivo de 18/12/2026).
+    // =========================================================================
+    const CANDIDATOS = [
+      ["Uberlândia","Agropecuária","681440","MILENNA MARIA SOUZA FIDEL","02/05/2012","","8,00","8,00","4,00","4,00","4,00","28,00","AC","1","Classificado 1ª Opção","AC",""],
+      ["Uberlândia","Agropecuária","681668","KAUÊ MARÇAL ALVES DA SILVA","08/12/2011","20%","7,00","5,00","4,00","3,00","4,00","27,60","LI_EP,AC","2","Classificado 1ª Opção","AC",""],
+      ["Uberlândia","Agropecuária","695998","MIGUEL GARCIA ZANETTE","30/06/2011","","7,00","6,00","2,00","4,00","1,00","20,00","AC","4","Classificado 1ª Opção","PCD","candidato(a) remanejado(a) conforme item 14.7.2 do edital"],
+      ["Uberlândia","Agropecuária","679657","JÚLIA INÁCIO MUNIZ","17/01/2012","","6,00","3,00","3,00","3,00","2,00","17,00","LB_PPI,LB_EP,LI_PPI,LI_EP,AC","1","Classificado 1ª Opção","LB_PPI",""],
+      ["Uberlândia","Agropecuária","685508","PEDRO HENRIQUE TORRES E SOUZA","12/09/2011","","6,00","5,00","2,00","4,00","3,00","20,00","AC","1","Excedente 1ª Opção","-",""],
+      ["Uberlândia","Agropecuária","690076","DANILO DA SILVA AUGUSTAVO","10/05/2011","","7,00","3,00","4,00","2,00","4,00","20,00","LI_EP,AC","1","Excedente 2ª Opção","-",""],
+      ["Uberlândia","Agropecuária","679885","RAQUEL SILVA DE OLIVEIRA","10/06/1996","","0,00","0,00","0,00","0,00","0,00","0,00","LI_EP,AC","-","Ausente","-",""]
+    ];
+
+    const MAX_RENDER = 60;
+
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const campusFilter = document.getElementById('campusFilter');
+    const cursoFilter = document.getElementById('cursoFilter');
+    const situacaoFilter = document.getElementById('situacaoFilter');
+    const resultsArea = document.getElementById('resultsArea');
+    const resultCountText = document.getElementById('resultCountText');
+    const statsChips = document.getElementById('statsChips');
+
+    const QUOTA_LABELS = {
+      'AC': 'Ampla Concorrência',
+      'PCD': 'Pessoa com Deficiência',
+      'LI_EP': 'Escola Pública (Indep. de Renda)',
+      'LI_PPI': 'Escola Pública + PPI (Indep. de Renda)',
+      'LI_PCD': 'Escola Pública + PcD (Indep. de Renda)',
+      'LI_Q': 'Escola Pública + Quilombola (Indep. de Renda)',
+      'LB_EP': 'Escola Pública + Baixa Renda',
+      'LB_PPI': 'Escola Pública + Baixa Renda + PPI',
+      'LB_PCD': 'Escola Pública + Baixa Renda + PcD',
+      'LB_Q': 'Escola Pública + Baixa Renda + Quilombola'
+    };
+
+    function normalizeText(str) {
+      return (str || '')
+        .toString()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return (str || '')
+        .toString()
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatGrupo(code) {
+      if (!code || code === '-') return '—';
+      const clean = code.replace(/\s+/g, '');
+      return QUOTA_LABELS[clean] ? `${clean} (${QUOTA_LABELS[clean]})` : clean;
+    }
+
+    function renderStats() {
+      const total = CANDIDATOS.length;
+      const udi = CANDIDATOS.filter(c => c[0] === 'Uberlândia').length;
+      const udiCentro = CANDIDATOS.filter(c => c[0] === 'Uberlândia Centro').length;
+      const classificados = CANDIDATOS.filter(c => normalizeText(c[14]).includes('classificado') && !normalizeText(c[14]).includes('desclassificado')).length;
+
+      statsChips.innerHTML = `
+        <span class="stat-chip">Base carregada: ${total.toLocaleString('pt-BR')}</span>
+        <span class="stat-chip">Uberlândia: ${udi.toLocaleString('pt-BR')}</span>
+        <span class="stat-chip">Uberlândia Centro: ${udiCentro.toLocaleString('pt-BR')}</span>
+        <span class="stat-chip">Classificados: ${classificados.toLocaleString('pt-BR')}</span>
+      `;
+    }
+
+    function populateCursos() {
+      const selectedCampus = campusFilter.value;
+      const currentCurso = cursoFilter.value;
+      const cursosSet = new Set();
+
+      CANDIDATOS.forEach(c => {
+        if (!selectedCampus || c[0] === selectedCampus) {
+          cursosSet.add(c[1]);
+        }
+      });
+
+      const cursos = Array.from(cursosSet).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      cursoFilter.innerHTML = '<option value="">Todos os Cursos</option>' +
+        cursos.map(curso => `<option value="${escapeHtml(curso)}">${escapeHtml(curso)}</option>`).join('');
+
+      if (cursos.includes(currentCurso)) {
+        cursoFilter.value = currentCurso;
+      }
+    }
+
+    function getStatusInfo(situacao, grupoChamada, bonus) {
+      const s = normalizeText(situacao);
+      const docs = [];
+      const refGrupo = (grupoChamada && grupoChamada !== '-') ? grupoChamada.replace(/\s+/g, '') : '';
+
+      if (s.includes('desclassificado')) {
+        return {
+          theme: 'theme-desclassificado',
+          icon: '⚠️',
+          title: 'Candidato Desclassificado',
+          desc: 'Você não atingiu a pontuação mínima exigida ou descumpriu critério eliminatório previsto no Edital nº 15/2026.',
+          actionTitle: 'Situação definitiva',
+          actionText: 'Não há convocação para matrícula neste processo seletivo.',
+          docs: []
+        };
+      }
+
+      if (s.includes('ausente')) {
+        return {
+          theme: 'theme-ausente',
+          icon: '❌',
+          title: 'Candidato Ausente na Prova',
+          desc: 'Não foi registrado comparecimento à prova objetiva aplicada em 29/11/2026.',
+          actionTitle: 'Situação definitiva',
+          actionText: 'Eliminado por falta, sem possibilidade de convocação neste certame.',
+          docs: []
+        };
+      }
+
+      if (s.includes('classificado')) {
+        docs.push('Documentos pessoais e escolares previstos no Informativo de Matrícula e no Edital nº 15/2026.');
+        if (refGrupo.startsWith('LI_') || refGrupo.startsWith('LB_')) {
+          docs.push('Comprovação/Declaração de Estudo Integral em Escola Pública (Anexos do Edital nº 15/2026).');
+        }
+        if (refGrupo.startsWith('LB_')) {
+          docs.push('Declaração Socioeconômica preenchida e comprovação de baixa renda familiar (Anexos do Edital).');
+        }
+        if (refGrupo.includes('PPI')) {
+          docs.push('Autodeclaração étnico-racial e procedimentos de verificação PPI conforme Edital nº 15/2026.');
+        }
+        if (refGrupo.includes('PCD')) {
+          docs.push('Laudo médico e documentação comprobatória de Pessoa com Deficiência (PcD).');
+        }
+        if (refGrupo.includes('_Q')) {
+          docs.push('Documentação comprobatória de pertencimento a comunidade Quilombola.');
+        }
+        if (bonus && bonus.trim() !== '') {
+          docs.push(`Declaração de Estudo em Escola Rural para comprovação do bônus de ${escapeHtml(bonus)} (Anexos do Edital).`);
+        }
+
+        return {
+          theme: 'theme-classificado',
+          icon: '🏅',
+          title: 'Classificado no Resultado Definitivo!',
+          desc: `Parabéns! Você garantiu vaga dentro do limite imediato do curso, convocado pelo grupo <strong>${escapeHtml(formatGrupo(grupoChamada))}</strong>.`,
+          actionTitle: 'Próximo passo obrigatório: Matrícula (a partir de 06/01/2027)',
+          actionText: 'Acompanhe a publicação da convocação de matrícula a partir de 06/01/2027 no portal do IFTM, leia atentamente o Informativo de Matrícula e organize seus documentos.',
+          docs
+        };
+      }
+
+      if (s.includes('excedente') && s.includes('2')) {
+        return {
+          theme: 'theme-excedente2',
+          icon: '🔀',
+          title: 'Excedente — Lista de Espera (2ª Opção)',
+          desc: 'Você foi aprovado na prova e integra o cadastro de reserva para o curso escolhido como 2ª opção.',
+          actionTitle: 'O que fazer agora',
+          actionText: 'Acompanhe as chamadas subsequentes no portal do IFTM a partir de 06/01/2027. A convocação ocorre caso sobrem vagas após os candidatos de 1ª opção.',
+          docs: [
+            'Mantenha seus documentos e eventuais declarações (escola pública, renda, escola rural) pré-organizados caso seja convocado em chamadas posteriores.'
+          ]
+        };
+      }
+
+      return {
+        theme: 'theme-excedente1',
+        icon: '⏳',
+        title: 'Excedente — Lista de Espera (1ª Opção)',
+        desc: 'Você foi aprovado na prova, mas ficou fora do limite de vagas imediatas da 1ª chamada. Seu nome está na lista de espera da 1ª opção.',
+        actionTitle: 'O que fazer agora',
+        actionText: 'Fique atento às novas chamadas de matrícula publicadas no portal do IFTM após 06/01/2027, caso haja desistências ou matrículas indeferidas.',
+        docs: [
+          'Já deixe separados seus documentos pessoais, histórico escolar e eventuais declarações do Edital nº 15/2026 para agilizar a matrícula em caso de convocação.'
+        ]
+      };
+    }
+
+    function renderCandidateCard(c) {
+      const [
+        campus, curso, inscricao, nome, nascimento, bonus,
+        lp, mt, cn, hi, ge, total, grupoInscrito,
+        classificacao, situacao, grupoChamada, observacao
+      ] = c;
+
+      const info = getStatusInfo(situacao, grupoChamada, bonus);
+
+      const docsHtml = info.docs.length > 0 ? `
+        <div class="doc-checklist-inline">
+          <h4>📋 Documentos e Declarações Recomendados</h4>
+          <ul>
+            ${info.docs.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+      ` : '';
+
+      const obsHtml = observacao ? `
+        <div class="obs-alert">
+          ℹ️ <strong>Observação oficial:</strong> ${escapeHtml(observacao)}
+        </div>
+      ` : '';
+
+      return `
+        <article class="candidate-card ${info.theme}">
+          <div class="card-top">
+            <div class="candidate-info">
+              <h2>${escapeHtml(nome)}</h2>
+              <div class="candidate-tags">
+                <span class="tag campus">📍 Campus ${escapeHtml(campus)}</span>
+                <span class="tag curso">🎓 ${escapeHtml(curso)}</span>
+                <span class="tag">Inscrição: ${escapeHtml(inscricao)}</span>
+                ${bonus ? `<span class="tag bonus">⭐ Bônus: ${escapeHtml(bonus)}</span>` : ''}
+              </div>
+            </div>
+            <div class="status-badge">
+              <span>${info.icon}</span>
+              <span>${escapeHtml(situacao)}</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="interpretation-box">
+              <div class="interp-header">
+                <span class="interp-icon">${info.icon}</span>
+                <span class="interp-title">${info.title}</span>
+              </div>
+              <p class="interp-desc">${info.desc}</p>
+              <div class="interp-action">
+                <strong>${info.actionTitle}</strong>
+                ${info.actionText}
+              </div>
+              ${docsHtml}
+              ${obsHtml}
+            </div>
+
+            <div class="details-panel">
+              <div class="kpi-row">
+                <div class="kpi-box">
+                  <span class="kpi-label">Classificação</span>
+                  <span class="kpi-val">${classificacao && classificacao !== '-' ? `${escapeHtml(classificacao)}º` : '—'}</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">Nota Final</span>
+                  <span class="kpi-val">${escapeHtml(total || '0,00')}</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">Chamada</span>
+                  <span class="kpi-val">${escapeHtml(grupoChamada && grupoChamada !== '-' ? grupoChamada : '—')}</span>
+                </div>
+              </div>
+
+              <div class="scores-grid" aria-label="Notas por disciplina">
+                <div class="score-item"><span>L. Port.</span><strong>${escapeHtml(lp)}</strong></div>
+                <div class="score-item"><span>Matem.</span><strong>${escapeHtml(mt)}</strong></div>
+                <div class="score-item"><span>Ciências</span><strong>${escapeHtml(cn)}</strong></div>
+                <div class="score-item"><span>História</span><strong>${escapeHtml(hi)}</strong></div>
+                <div class="score-item"><span>Geogr.</span><strong>${escapeHtml(ge)}</strong></div>
+              </div>
+
+              <div class="extra-meta">
+                <div><strong>Data de Nascimento:</strong> ${escapeHtml(nascimento || '—')}</div>
+                <div><strong>Grupo(s) Inscrito(s):</strong> ${escapeHtml((grupoInscrito || '—').replace(/\s+/g, ''))}</div>
+                <div><strong>Grupo de Chamada:</strong> ${escapeHtml(formatGrupo(grupoChamada))}</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function runSearch() {
+      const rawQuery = searchInput.value.trim();
+      const query = normalizeText(rawQuery);
+      const campus = campusFilter.value;
+      const curso = cursoFilter.value;
+      const situacao = situacaoFilter.value;
+
+      clearBtn.style.display = rawQuery ? 'flex' : 'none';
+
+      const hasFilter = Boolean(campus || curso || situacao);
+      if (query.length < 2 && !hasFilter) {
+        resultCountText.textContent = 'Digite pelo menos 2 letras do nome, o número de inscrição ou selecione um filtro.';
+        resultsArea.innerHTML = `
+          <div class="empty-state">
+            <h3>Consulte sua situação no Resultado Definitivo</h3>
+            <p>Pesquise pelo seu nome ou número de inscrição acima para ver sua classificação final, notas por disciplina e o checklist de documentos para o seu grupo.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const matches = CANDIDATOS.filter(c => {
+        if (campus && c[0] !== campus) return false;
+        if (curso && c[1] !== curso) return false;
+        if (situacao) {
+          const sitNorm = normalizeText(c[14]);
+          if (situacao === 'Classificado') {
+            if (!sitNorm.includes('classificado') || sitNorm.includes('desclassificado')) return false;
+          } else if (sitNorm !== normalizeText(situacao)) {
+            return false;
+          }
+        }
+        if (query) {
+          const nomeNorm = normalizeText(c[3]);
+          const inscNorm = normalizeText(c[2]);
+          return nomeNorm.includes(query) || inscNorm.includes(query);
+        }
+        return true;
+      });
+
+      if (matches.length === 0) {
+        resultCountText.textContent = 'Nenhum candidato encontrado com os critérios informados.';
+        resultsArea.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum resultado encontrado</h3>
+            <p>Verifique a grafia do nome, tente buscar pelo número de inscrição ou limpe os filtros selecionados.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const shown = matches.slice(0, MAX_RENDER);
+      resultCountText.textContent = matches.length > MAX_RENDER
+        ? `Exibindo os primeiros ${MAX_RENDER} de ${matches.length.toLocaleString('pt-BR')} resultados. Refine sua busca pelo nome ou inscrição.`
+        : `${matches.length.toLocaleString('pt-BR')} resultado(s) encontrado(s).`;
+
+      resultsArea.innerHTML = shown.map(renderCandidateCard).join('');
+    }
+
+    searchInput.addEventListener('input', runSearch);
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      runSearch();
+    });
+    campusFilter.addEventListener('change', () => {
+      populateCursos();
+      runSearch();
+    });
+    cursoFilter.addEventListener('change', runSearch);
+    situacaoFilter.addEventListener('change', runSearch);
+
+    // Inicialização
+    renderStats();
+    populateCursos();
+  </script>
 </body>
 </html>
